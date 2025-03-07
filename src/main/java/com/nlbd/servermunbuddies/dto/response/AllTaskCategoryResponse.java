@@ -1,6 +1,6 @@
 package com.nlbd.servermunbuddies.dto.response;
 
-import com.nlbd.servermunbuddies.db.entity.TblTaskCategory;
+import com.nlbd.servermunbuddies.db.entity.TblCategory;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.SuperBuilder;
@@ -11,5 +11,5 @@ import java.util.List;
 @SuperBuilder(toBuilder = true)
 @Data
 public class AllTaskCategoryResponse extends Response{
-    private List<TblTaskCategory> allTaskCategoryList;
+    private List<TblCategory> allTaskCategoryList;
 }

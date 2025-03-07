@@ -22,6 +22,14 @@ public class TblTasker {
     @Column(name="name", columnDefinition = "TEXT", length = 500)
     private String name;
 
+    @ManyToOne
+    private TblCategory serviceCategory;
+
+    private double ratingPointAvg;
+
+    @OneToOne
+    private TblTaskerProfile taskerProfile;
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
