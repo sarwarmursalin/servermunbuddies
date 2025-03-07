@@ -43,4 +43,11 @@ public class ServiceRequestController {
                                       @RequestParam float bidAmount) {
         return serviceRequestService.bidOnServiceRequest(serviceRequestId, taskerId, bidInfo, bidAmountType, bidAmount);
     }
+
+    @GetMapping(value = "/getBidList", produces = MediaType.APPLICATION_JSON_VALUE)
+    public List<TblBid> getBidList(@RequestParam String serviceRequestId,
+                                   @RequestParam(required = false) Integer offset,
+                                   @RequestParam(required = false) Integer count) {
+        return serviceRequestService.getBidList(serviceRequestId, offset, count);
+    }
 }

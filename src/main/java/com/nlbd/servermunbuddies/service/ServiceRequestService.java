@@ -1,5 +1,6 @@
 package com.nlbd.servermunbuddies.service;
 
+import com.nlbd.servermunbuddies.db.entity.TblBid;
 import com.nlbd.servermunbuddies.db.entity.TblServiceRequest;
 import com.nlbd.servermunbuddies.db.entity.TblServiceRequestDetails;
 import com.nlbd.servermunbuddies.db.repository.*;
@@ -45,5 +46,9 @@ public class ServiceRequestService {
                                                  float bidAmount) {
 
         return tblServiceRequestRepository.getReferenceById(serviceRequestId);
+    }
+
+    public List<TblBid> getBidList(String serviceRequestId, Integer offset, Integer count) {
+        return null;
     }
 }
