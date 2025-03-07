@@ -1,7 +1,10 @@
 package com.nlbd.servermunbuddies.service;
 
 import com.nlbd.servermunbuddies.db.entity.TblServiceRequest;
+import com.nlbd.servermunbuddies.db.entity.TblServiceStatus;
+import com.nlbd.servermunbuddies.db.repository.TblBidRepository;
 import com.nlbd.servermunbuddies.db.repository.TblServiceRequestRepository;
+import com.nlbd.servermunbuddies.db.repository.TblServiceStatusRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -10,9 +13,14 @@ import org.springframework.stereotype.Service;
 @SuppressWarnings("ALL")
 public class ServiceTakerService {
     private final TblServiceRequestRepository tblServiceRequestRepository;
+    private final TblServiceStatusRepository tblServiceStatusRepository;
+    private final TblBidRepository tblBidRepository;
 
-    public ServiceTakerService(TblServiceRequestRepository tblServiceRequestRepository) {
+    public ServiceTakerService(TblServiceRequestRepository tblServiceRequestRepository,
+                               TblServiceStatusRepository tblServiceStatusRepository, TblBidRepository tblBidRepository) {
         this.tblServiceRequestRepository = tblServiceRequestRepository;
+        this.tblServiceStatusRepository = tblServiceStatusRepository;
+        this.tblBidRepository = tblBidRepository;
     }
 
     public TblServiceRequest createServiceRequest(long serviceTakerId, String serviceRequestTitle, String description,
@@ -23,6 +31,10 @@ public class ServiceTakerService {
     }
 
     public TblServiceRequest acceptBid(long serviceRequestId, long bidId) {
+        TblServiceRequest tblServiceRequest = null;
+        tblServiceRequest.setServiceStatus(new TblServiceStatus());
+        tblServiceRequest.setChoosenTasker(tblBidRepository.findById(1L).get().getTasker());
+
         return null;
     }
 }
