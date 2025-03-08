@@ -38,4 +38,22 @@ public class TaskerController {
         return taskerService.updateTaskerProfile(taskerId, capability, workSchedule, location, imageList, videoList,
                 new TblCategory(serviceCategoryId, ""));
     }
+
+    @PostMapping(value = "/completeTaskMilestone", produces = MediaType.APPLICATION_JSON_VALUE)
+    public TblServiceRequest completeTaskMilestone(@RequestParam long serviceRequestId,
+                                         @RequestParam long milestoneId) {
+        return taskerService.completeTaskMilestone(serviceRequestId, milestoneId);
+    }
+
+    @PostMapping(value = "/completeTask", produces = MediaType.APPLICATION_JSON_VALUE)
+    public TblServiceRequest completeTask(@RequestParam long serviceRequestId) {
+        return taskerService.completeTask(serviceRequestId);
+    }
+
+    @PostMapping(value = "/rateTasker", produces = MediaType.APPLICATION_JSON_VALUE)
+    public TblServiceRequest rateTasker(@RequestParam long serviceRequestId,
+                                        @RequestParam int rate,
+                                        @RequestParam String suggestion) {
+        return taskerService.rateTasker(serviceRequestId, rate, suggestion);
+    }
 }

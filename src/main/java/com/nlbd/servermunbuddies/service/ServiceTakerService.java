@@ -37,4 +37,12 @@ public class ServiceTakerService {
 
         return null;
     }
+
+    public TblServiceRequest rateServiceTaker(long serviceRequestId, int rate, String comment) {
+        TblServiceRequest tblServiceRequest = new TblServiceRequest();
+        tblServiceRequest.getServiceDetails().setServiceTakerRating(rate);
+        tblServiceRequest.getServiceDetails().setCompletionCommentForServiceTaker(comment);
+
+        return tblServiceRequestRepository.save(tblServiceRequest);
+    }
 }

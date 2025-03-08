@@ -36,4 +36,11 @@ public class ServiceTakerController {
                                        @RequestParam long bidId) {
         return serviceTakerService.acceptBid(serviceRequestId, bidId);
     }
+
+    @PostMapping(value = "/rateServiceTaker", produces = MediaType.APPLICATION_JSON_VALUE)
+    public TblServiceRequest rateServiceTaker(@RequestParam long serviceRequestId,
+                                        @RequestParam int rate,
+                                        @RequestParam String comment) {
+        return serviceTakerService.rateServiceTaker(serviceRequestId, rate, comment);
+    }
 }
