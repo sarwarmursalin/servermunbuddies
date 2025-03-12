@@ -1,0 +1,33 @@
+server:
+  port: 8090
+  servlet:
+    context-path: /munbuddies/payment
+  compression:
+    enabled: true
+    min-response-size: 512
+    mime-types: text/html, text/xml, text/plain, text/css, text/javascript, application/javascript, application/json
+
+spring:
+  application:
+    name: PAYMENT
+  cloud:
+    gateway:
+      routes:
+        - id: PAYMENT
+          uri: http://localhost:9090
+          predicates:
+            - Path=/payment/**
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: nlbdmun@gmail.com
+    password:
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+        #        debug: true
+        transport:
+          protocol: smtp
