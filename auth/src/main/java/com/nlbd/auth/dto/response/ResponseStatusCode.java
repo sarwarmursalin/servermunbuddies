@@ -1,0 +1,12 @@
+package com.nlbd.auth.dto.response;
+
+public interface ResponseStatusCode {
+    int RESPONSE_OK = 200;
+    int DUPLICATE_ENTRY = 1000;
+    int USER_DISABLED = DUPLICATE_ENTRY + 1;
+    int BAD_CREDENTIAL = USER_DISABLED + 1;
+    int TOKEN_INVALID = BAD_CREDENTIAL + 1;
+    int TOKEN_EXPIRED = TOKEN_INVALID + 1;
+    int TOKEN_REQUESTED_BY_INVALID_USER = TOKEN_EXPIRED + 1;
+    int DELETE_ERROR = TOKEN_REQUESTED_BY_INVALID_USER + 1;
+}

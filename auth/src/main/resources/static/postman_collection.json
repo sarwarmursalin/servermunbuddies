@@ -1,0 +1,605 @@
+{
+	"info": {
+		"_postman_id": "f3d80969-acd1-4e9a-8d4f-0b731b5e8591",
+		"name": "bond",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "fantasy",
+			"item": [
+				{
+					"name": "fantasyLogin",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"version\": 32\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/fantasy/api/fantasyLogin",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"fantasy",
+								"api",
+								"fantasyLogin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getFixtures",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/fantasy/api/getFixtures?tournament=1",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"fantasy",
+								"api",
+								"getFixtures"
+							],
+							"query": [
+								{
+									"key": "tournament",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "updateMatchResult",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/fantasy/api/updateMatchResult?fixture=49",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"fantasy",
+								"api",
+								"updateMatchResult"
+							],
+							"query": [
+								{
+									"key": "fixture",
+									"value": "49"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getMatchDetails",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/fantasy/api/getMatchDetails?fixture=49",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"fantasy",
+								"api",
+								"getMatchDetails"
+							],
+							"query": [
+								{
+									"key": "fixture",
+									"value": "49"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getLeagueLeaderboard",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/fantasy/api/getLeagueLeaderboard?tournament=1&league=1",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"fantasy",
+								"api",
+								"getLeagueLeaderboard"
+							],
+							"query": [
+								{
+									"key": "tournament",
+									"value": "1"
+								},
+								{
+									"key": "league",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getLeagueList",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/fantasy/api/getLeagueList?tournament=1",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"fantasy",
+								"api",
+								"getLeagueList"
+							],
+							"query": [
+								{
+									"key": "tournament",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getUserLeagueList",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/fantasy/api/getUserLeagueList?tournament=1&user=1",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"fantasy",
+								"api",
+								"getUserLeagueList"
+							],
+							"query": [
+								{
+									"key": "tournament",
+									"value": "1"
+								},
+								{
+									"key": "user",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getPlayerPointInMatchesList",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/fantasy/api/getPlayerPointInMatchesList?tournament=1&player=1",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"fantasy",
+								"api",
+								"getPlayerPointInMatchesList"
+							],
+							"query": [
+								{
+									"key": "tournament",
+									"value": "1"
+								},
+								{
+									"key": "player",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getTransferHistory",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/fantasy/api/getTransferHistory?tournament=1",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"fantasy",
+								"api",
+								"getTransferHistory"
+							],
+							"query": [
+								{
+									"key": "tournament",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getTransferHistoryDetails",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/fantasy/api/getTransferHistoryDetails?fixture=10",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"fantasy",
+								"api",
+								"getTransferHistoryDetails"
+							],
+							"query": [
+								{
+									"key": "fixture",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "myTeamByMatch",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/fantasy/api/myTeamByMatch?tournament=1",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"fantasy",
+								"api",
+								"myTeamByMatch"
+							],
+							"query": [
+								{
+									"key": "tournament",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "matchPlaying11",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/fantasy/api/matchPlaying11?fixture=50",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"fantasy",
+								"api",
+								"matchPlaying11"
+							],
+							"query": [
+								{
+									"key": "fixture",
+									"value": "50"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userName\" : \"mamungm@gmail.com\",\r\n    \"password\" : \"123456\",\r\n    \"cellphoneNumber\" : \"+8801822976185\",\r\n    \"fullName\" : \"G M Al Mamun\",\r\n    \"nickName\" : \"Mamun\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/auth/api/register",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"auth",
+								"api",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userName\" : \"mamungm@gmail.com\",\r\n    \"password\" : \"123456\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/auth/api/login",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"auth",
+								"api",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "validateToken",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"token\" : \"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYW11bmdtQGdtYWlsLmNvbSIsImV4cCI6MTY4MjQzNjE3OCwiaWF0IjoxNjgyMzQ5Nzc4fQ.s8OiGmKwUy40bR_tGvwB8sWf4ixZ0x2VoyBZrcBVwy8\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{API_GATEWAY_IP}}:{{API_GATEWAY_PORT}}/auth/api/validateToken",
+							"protocol": "http",
+							"host": [
+								"{{API_GATEWAY_IP}}"
+							],
+							"port": "{{API_GATEWAY_PORT}}",
+							"path": [
+								"auth",
+								"api",
+								"validateToken"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "API_GATEWAY_IP",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "API_GATEWAY_PORT",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "TOKEN",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
