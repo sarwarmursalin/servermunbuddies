@@ -3,6 +3,7 @@ package com.nlbd.munbuddies.controller;
 import com.nlbd.munbuddies.db.entity.TblCategory;
 import com.nlbd.munbuddies.db.entity.TblServiceRequest;
 import com.nlbd.munbuddies.db.entity.TblTasker;
+import com.nlbd.munbuddies.dto.response.JobMatchResponse;
 import com.nlbd.munbuddies.service.TaskerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,6 +20,17 @@ import java.util.List;
 public class TaskerController {
     private final TaskerService taskerService;
 
+    /**
+     * Gets all jobs that match a tasker's skills
+     *
+     * @param taskerId The ID of the tasker
+     * @return JobMatchResponse containing matching jobs
+     */
+    @GetMapping(value = "/getMatchingJobs", produces = MediaType.APPLICATION_JSON_VALUE)
+    public JobMatchResponse getMatchingJobs(@RequestParam long taskerId) {
+        return taskerService.getMatchingJobs(taskerId);
+    }
+
     @GetMapping(value = "/getTaskerTaskList", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<TblServiceRequest> getTaskerTaskList(@RequestParam String filter,
                                                      @RequestParam String serviceStatus,
@@ -29,19 +41,19 @@ public class TaskerController {
 
     @PostMapping(value = "/updateTaskerProfile", produces = MediaType.APPLICATION_JSON_VALUE)
     public TblTasker updateTaskerProfile(@RequestParam long taskerId,
-                                             @RequestParam String capability,
-                                             @RequestParam String workSchedule,
-                                             @RequestParam String location,
-                                             @RequestParam String imageList,
-                                             @RequestParam String videoList,
-                                             @RequestParam long serviceCategoryId) {
+                                         @RequestParam String capability,
+                                         @RequestParam String workSchedule,
+                                         @RequestParam String location,
+                                         @RequestParam String imageList,
+                                         @RequestParam String videoList,
+                                         @RequestParam long serviceCategoryId) {
         return taskerService.updateTaskerProfile(taskerId, capability, workSchedule, location, imageList, videoList,
                 new TblCategory(serviceCategoryId, ""));
     }
 
     @PostMapping(value = "/completeTaskMilestone", produces = MediaType.APPLICATION_JSON_VALUE)
     public TblServiceRequest completeTaskMilestone(@RequestParam long serviceRequestId,
-                                         @RequestParam long milestoneId) {
+                                                   @RequestParam long milestoneId) {
         return taskerService.completeTaskMilestone(serviceRequestId, milestoneId);
     }
 
