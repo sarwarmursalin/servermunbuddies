@@ -13,7 +13,8 @@ public class DataInitializer {
     @Bean
     public CommandLineRunner initDatabase(
             TblCategoryRepository categoryRepo,
-            TblTaskerRepository taskerRepo) {
+            TblTaskerRepository taskerRepo,
+            TblServiceTakerRepository serviceTakerRepo) {
 
         return args -> {
             try {
@@ -22,6 +23,14 @@ public class DataInitializer {
                 category.setName("Plumbing");
                 category = categoryRepo.save(category);
                 System.out.println("Created category: " + category.getId());
+
+                // Create service taker with minimal data
+                TblServiceTaker serviceTaker = new TblServiceTaker();
+                serviceTaker.setName("Service Taker 1");
+                serviceTaker.setRatingPointAvg(4.6);
+
+                serviceTaker = serviceTakerRepo.save(serviceTaker);
+                System.out.println("Created service taker: " + serviceTaker.getId());
 
                 // Create a tasker with minimal data
                 TblTasker tasker = new TblTasker();
