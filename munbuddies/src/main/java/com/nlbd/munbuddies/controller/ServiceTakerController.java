@@ -21,12 +21,9 @@ public class ServiceTakerController {
     public TblServiceRequest createServiceRequest(@RequestParam long serviceTakerId,
                                                   @RequestParam String serviceRequestTitle,
                                                   @RequestParam String description,
-                                                  @RequestParam long serviceCategoryId,
-                                                  @RequestParam String imageList,
-                                                  @RequestParam String videoList,
-                                                  @RequestParam String serviceMilestoneList) {
+                                                  @RequestParam long serviceCategoryId) {
         return serviceTakerService.createServiceRequest(serviceTakerId, serviceRequestTitle, description,
-            serviceCategoryId, imageList, videoList, serviceMilestoneList);
+            serviceCategoryId);
     }
 
     @PostMapping(value = "/acceptBid", produces = MediaType.APPLICATION_JSON_VALUE)

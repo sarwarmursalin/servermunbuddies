@@ -24,8 +24,11 @@ public class ServiceTakerService {
     }
 
     public TblServiceRequest createServiceRequest(long serviceTakerId, String serviceRequestTitle, String description,
-                                                  long serviceCategoryId, String imageList, String videoList, String serviceMilestoneList) {
-        tblServiceRequestRepository.save(new TblServiceRequest());
+                                                  long serviceCategoryId
+            //, String imageList, String videoList, String serviceMilestoneList
+                                                  ) {
+
+        //tblServiceRequestRepository.save(new TblServiceRequest());
 
         return new TblServiceRequest();
     }
