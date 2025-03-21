@@ -7,7 +7,7 @@ import org.hibernate.Hibernate;
 import java.util.List;
 import java.util.Objects;
 
-@Table(name = "tbl_service_taker")
+@Table(name = "tbl_service_request")
 @Entity
 @Getter
 @Setter
