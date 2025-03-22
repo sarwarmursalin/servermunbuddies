@@ -20,7 +20,7 @@ public interface TblServiceRequestRepository extends JpaRepository<TblServiceReq
     @Query("SELECT sr FROM TblServiceRequest sr " +
             "JOIN sr.serviceCategory c " +
             "WHERE c.id IN (SELECT t.serviceCategory.id FROM TblTasker t WHERE t.id = :taskerId) " +
-            "AND sr.serviceStatus.name = 'OPEN' " +
+            "AND sr.serviceStatus.serviceStatus = 'OPEN' " +
             "AND sr.choosenTasker IS NULL")
     List<TblServiceRequest> findMatchingJobsForTasker(@Param("taskerId") Long taskerId);
 
@@ -33,7 +33,7 @@ public interface TblServiceRequestRepository extends JpaRepository<TblServiceReq
      */
     @Query("SELECT sr FROM TblServiceRequest sr " +
             "WHERE sr.choosenTasker.id = :taskerId " +
-            "AND sr.serviceStatus.name = :statusName")
+            "AND sr.serviceStatus.serviceStatus = :statusName")
     List<TblServiceRequest> findByChoosenTaskerIdAndStatusName(
             @Param("taskerId") Long taskerId,
             @Param("statusName") String statusName);

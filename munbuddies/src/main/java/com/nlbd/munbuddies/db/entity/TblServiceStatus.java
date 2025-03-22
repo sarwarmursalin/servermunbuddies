@@ -19,8 +19,8 @@ public class TblServiceStatus {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="name", columnDefinition = "TEXT", length = 100)
-    private String name;
+    @Column(name="service_status", columnDefinition = "TEXT", length = 100)
+    private String serviceStatus;
 
     @Override
     public boolean equals(Object o) {

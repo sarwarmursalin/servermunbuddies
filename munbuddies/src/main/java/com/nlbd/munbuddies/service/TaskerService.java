@@ -55,7 +55,7 @@ public class TaskerService {
                         .serviceTakerId(job.getServiceRequestCreator() != null ? job.getServiceRequestCreator().getId() : null)
                         .serviceTakerName(job.getServiceRequestCreator() != null ? job.getServiceRequestCreator().getName() : "")
                         .categoryId(job.getServiceCategory() != null ? job.getServiceCategory().getId() : null)
-                        .categoryName(job.getServiceCategory() != null ? job.getServiceCategory().getName() : "")
+                        .categoryName(job.getServiceCategory() != null ? job.getServiceCategory().getCategory() : "")
                         .imageList(job.getServiceDetails() != null ? job.getServiceDetails().getImageList() : "")
                         .build())
                 .collect(Collectors.toList());

@@ -19,8 +19,8 @@ public class TblCategory {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="name", columnDefinition = "TEXT", length = 100)
-    private String name;
+    @Column(name="category", columnDefinition = "TEXT", length = 100)
+    private String category;
 
     @Override
     public boolean equals(Object o) {

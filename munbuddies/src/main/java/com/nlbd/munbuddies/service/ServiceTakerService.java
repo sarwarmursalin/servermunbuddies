@@ -101,7 +101,7 @@ public class ServiceTakerService {
                     .orElseGet(() -> {
                         // If status doesn't exist, create it
                         TblServiceStatus status = new TblServiceStatus();
-                        status.setName("OPEN");
+                        status.setServiceStatus("OPEN");
                         return tblServiceStatusRepository.save(status);
                     });
 
