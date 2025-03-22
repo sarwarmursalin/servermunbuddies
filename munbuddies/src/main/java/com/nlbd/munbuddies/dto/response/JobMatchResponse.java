@@ -24,7 +24,7 @@ public class JobMatchResponse extends Response {
         private String title;
         private String description;
         private String budget;
-        private String paymentType; // "Fixed Term" or "Hourly"
+        private String budgetType; // "Fixed Term" or "Hourly"
         private Long serviceRequestId;
         private Long serviceTakerId;
         private String serviceTakerName;

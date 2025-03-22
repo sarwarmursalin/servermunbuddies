@@ -29,6 +29,11 @@ public class TblServiceRequest {
     @ManyToOne
     private TblServiceStatus serviceStatus;
 
+    private float budget;
+
+    @ManyToOne
+    private TblBudgetType budgetType;
+
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private TblServiceRequestDetails serviceDetails;
 

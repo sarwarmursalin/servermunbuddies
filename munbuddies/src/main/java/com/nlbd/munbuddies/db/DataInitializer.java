@@ -17,6 +17,7 @@ import java.util.List;
 public class DataInitializer implements ApplicationRunner {
     private final TblCategoryRepository categoryRepository;
     private final TblServiceStatusRepository serviceStatusRepository;
+    private final TblBudgetTypeRepository budgetTypeRepository;
     private final TblServiceTakerRepository serviceTakerRepository;
     private final TblServiceTakerProfileRepository serviceTakerProfileRepository;
     private final TblTaskerRepository taskerRepository;
@@ -29,6 +30,7 @@ public class DataInitializer implements ApplicationRunner {
     public void run(ApplicationArguments args) throws Exception {
         createCategory();
         createServiceStatus();
+        createBudgetType();
         createServiceTaker();
         createTasker();
         createServiceRequest();
@@ -61,6 +63,17 @@ public class DataInitializer implements ApplicationRunner {
         serviceStatusRepository.save(TblServiceStatus.builder()
                         .serviceStatus("OPEN")
                 .build());
+    }
+
+    private void createBudgetType(){
+        budgetTypeRepository.saveAll(List.of(
+                TblBudgetType.builder()
+                    .budgetType("Fixed Term")
+                    .build(),
+                TblBudgetType.builder()
+                        .budgetType("Hourly")
+                        .build()
+                ));
     }
 
     private void createServiceTaker(){
@@ -96,6 +109,8 @@ public class DataInitializer implements ApplicationRunner {
     private void createServiceRequest() {
         TblCategory plumbingCategory = categoryRepository.getReferenceById(1L);
         TblServiceStatus serviceStatusOpen = serviceStatusRepository.getReferenceById(1L);
+        TblBudgetType fixedTerm  = budgetTypeRepository.getReferenceById(1L);
+        TblBudgetType hourly = budgetTypeRepository.getReferenceById(2L);
 
         TblServiceTaker serviceTaker1 = serviceTakerRepository.getReferenceById(1L);
 
@@ -120,6 +135,8 @@ public class DataInitializer implements ApplicationRunner {
                     .name("Plumbing needed for my Elezabeth Ave house1")
                     .serviceCategory(plumbingCategory)
                     .serviceStatus(serviceStatusOpen)
+                    .budget(500)
+                    .budgetType(fixedTerm)
                     .serviceDetails(serviceRequestDetails1)
                     .serviceRequestCreator(serviceTaker1)
                     .build(),
@@ -127,6 +144,8 @@ public class DataInitializer implements ApplicationRunner {
                         .name("Plumbing needed for my Elezabeth Ave house 2")
                         .serviceCategory(plumbingCategory)
                         .serviceStatus(serviceStatusOpen)
+                        .budget(200)
+                        .budgetType(fixedTerm)
                         .serviceDetails(serviceRequestDetails2)
                         .serviceRequestCreator(serviceTaker1)
                         .build(),
@@ -134,6 +153,8 @@ public class DataInitializer implements ApplicationRunner {
                         .name("Plumbing needed for my Elezabeth Ave house 3")
                         .serviceCategory(plumbingCategory)
                         .serviceStatus(serviceStatusOpen)
+                        .budget(300)
+                        .budgetType(fixedTerm)
                         .serviceDetails(serviceRequestDetails3)
                         .serviceRequestCreator(serviceTaker1)
                         .build(),
@@ -141,6 +162,8 @@ public class DataInitializer implements ApplicationRunner {
                         .name("Plumbing needed for my Elezabeth Ave house 4")
                         .serviceCategory(plumbingCategory)
                         .serviceStatus(serviceStatusOpen)
+                        .budget(25)
+                        .budgetType(hourly)
                         .serviceDetails(serviceRequestDetails4)
                         .serviceRequestCreator(serviceTaker1)
                         .build(),
@@ -148,6 +171,8 @@ public class DataInitializer implements ApplicationRunner {
                         .name("Plumbing needed for my Elezabeth Ave house5")
                         .serviceCategory(plumbingCategory)
                         .serviceStatus(serviceStatusOpen)
+                        .budget(40)
+                        .budgetType(hourly)
                         .serviceDetails(serviceRequestDetails5)
                         .serviceRequestCreator(serviceTaker1)
                         .build()

@@ -50,7 +50,7 @@ public class TaskerService {
                         .title(job.getName())
                         .description(job.getServiceDetails() != null ? job.getServiceDetails().getDetails() : "")
                         .budget(determineBudget(job))
-                        .paymentType(determinePaymentType(job))
+                        .budgetType(determineBudgetType(job))
                         .serviceRequestId(job.getId())
                         .serviceTakerId(job.getServiceRequestCreator() != null ? job.getServiceRequestCreator().getId() : null)
                         .serviceTakerName(job.getServiceRequestCreator() != null ? job.getServiceRequestCreator().getName() : "")
@@ -72,26 +72,20 @@ public class TaskerService {
      * Determines the budget for a service request based on existing bids
      */
     private String determineBudget(TblServiceRequest job) {
-        if (job.getBidList() == null || job.getBidList().isEmpty()) {
-            return "Budget not specified";
-        }
-
-        // For simplicity, use the first bid as budget indicator
-        TblBid firstBid = job.getBidList().get(0);
-        return "$" + firstBid.getBidAmount();
+        return "$" + job.getBudget();
     }
 
     /**
      * Determines if job is Fixed Term or Hourly
      */
-    private String determinePaymentType(TblServiceRequest job) {
-        if (job.getBidList() == null || job.getBidList().isEmpty()) {
+    private String determineBudgetType(TblServiceRequest job) {
+        if (job.getBudgetType() == null || job.getBudgetType().getBudgetType() == null) {
             return "Fixed Term"; // Default
         }
 
-        TblBid firstBid = job.getBidList().get(0);
-        if (firstBid.getBidAmountType() != null) {
-            return firstBid.getBidAmountType().getName();
+        TblBudgetType budgetType = job.getBudgetType();
+        if (budgetType.getBudgetType() != null) {
+            return budgetType.getBudgetType();
         }
 
         return "Fixed Term"; // Default
