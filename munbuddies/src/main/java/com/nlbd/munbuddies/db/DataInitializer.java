@@ -16,6 +16,7 @@ import java.util.List;
 @Slf4j
 public class DataInitializer implements ApplicationRunner {
     private final TblCategoryRepository categoryRepository;
+    private final TblServiceStatusRepository serviceStatusRepository;
     private final TblServiceTakerRepository serviceTakerRepository;
     private final TblServiceTakerProfileRepository serviceTakerProfileRepository;
     private final TblTaskerRepository taskerRepository;
@@ -27,6 +28,7 @@ public class DataInitializer implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) throws Exception {
         createCategory();
+        createServiceStatus();
         createServiceTaker();
         createTasker();
         createServiceRequest();
@@ -53,6 +55,12 @@ public class DataInitializer implements ApplicationRunner {
                         .category("Kitchen cleaner")
                         .build()
                 ));
+    }
+
+    private void createServiceStatus(){
+        serviceStatusRepository.save(TblServiceStatus.builder()
+                        .serviceStatus("OPEN")
+                .build());
     }
 
     private void createServiceTaker(){
@@ -87,20 +95,62 @@ public class DataInitializer implements ApplicationRunner {
 
     private void createServiceRequest() {
         TblCategory plumbingCategory = categoryRepository.getReferenceById(1L);
+        TblServiceStatus serviceStatusOpen = serviceStatusRepository.getReferenceById(1L);
 
         TblServiceTaker serviceTaker1 = serviceTakerRepository.getReferenceById(1L);
 
-        TblServiceRequestDetails serviceRequestDetails = serviceRequestDetailsRepository.save(TblServiceRequestDetails.builder()
-                        .details("My 415 Elezabeth Ave 2 storied building needs plumbing fix from basement department")
+        TblServiceRequestDetails serviceRequestDetails1 = serviceRequestDetailsRepository.save(TblServiceRequestDetails.builder()
+                        .details("My 415 Elezabeth Ave 1, 2 storied building needs plumbing fix from basement department")
+                .build());
+        TblServiceRequestDetails serviceRequestDetails2 = serviceRequestDetailsRepository.save(TblServiceRequestDetails.builder()
+                .details("My 415 Elezabeth Ave 2, 2 storied building needs plumbing fix from basement department")
+                .build());
+        TblServiceRequestDetails serviceRequestDetails3 = serviceRequestDetailsRepository.save(TblServiceRequestDetails.builder()
+                .details("My 415 Elezabeth Ave 3, 2 storied building needs plumbing fix from basement department")
+                .build());
+        TblServiceRequestDetails serviceRequestDetails4 = serviceRequestDetailsRepository.save(TblServiceRequestDetails.builder()
+                .details("My 415 Elezabeth Ave 4, 2 storied building needs plumbing fix from basement department")
+                .build());
+        TblServiceRequestDetails serviceRequestDetails5 = serviceRequestDetailsRepository.save(TblServiceRequestDetails.builder()
+                .details("My 415 Elezabeth Ave 5, 2 storied building needs plumbing fix from basement department")
                 .build());
 
         serviceRequestRepository.saveAll(List.of(
             TblServiceRequest.builder()
-                    .name("Plumbing needed for my Elezabeth Ave house")
+                    .name("Plumbing needed for my Elezabeth Ave house1")
                     .serviceCategory(plumbingCategory)
-                    .serviceDetails(serviceRequestDetails)
+                    .serviceStatus(serviceStatusOpen)
+                    .serviceDetails(serviceRequestDetails1)
                     .serviceRequestCreator(serviceTaker1)
-                    .build()
+                    .build(),
+                TblServiceRequest.builder()
+                        .name("Plumbing needed for my Elezabeth Ave house 2")
+                        .serviceCategory(plumbingCategory)
+                        .serviceStatus(serviceStatusOpen)
+                        .serviceDetails(serviceRequestDetails2)
+                        .serviceRequestCreator(serviceTaker1)
+                        .build(),
+                TblServiceRequest.builder()
+                        .name("Plumbing needed for my Elezabeth Ave house 3")
+                        .serviceCategory(plumbingCategory)
+                        .serviceStatus(serviceStatusOpen)
+                        .serviceDetails(serviceRequestDetails3)
+                        .serviceRequestCreator(serviceTaker1)
+                        .build(),
+                TblServiceRequest.builder()
+                        .name("Plumbing needed for my Elezabeth Ave house 4")
+                        .serviceCategory(plumbingCategory)
+                        .serviceStatus(serviceStatusOpen)
+                        .serviceDetails(serviceRequestDetails4)
+                        .serviceRequestCreator(serviceTaker1)
+                        .build(),
+                TblServiceRequest.builder()
+                        .name("Plumbing needed for my Elezabeth Ave house5")
+                        .serviceCategory(plumbingCategory)
+                        .serviceStatus(serviceStatusOpen)
+                        .serviceDetails(serviceRequestDetails5)
+                        .serviceRequestCreator(serviceTaker1)
+                        .build()
         ));
     }
 }

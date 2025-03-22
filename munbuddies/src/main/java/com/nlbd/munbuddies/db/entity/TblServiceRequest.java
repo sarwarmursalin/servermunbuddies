@@ -32,10 +32,10 @@ public class TblServiceRequest {
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private TblServiceRequestDetails serviceDetails;
 
-    @OneToOne
+    @ManyToOne
     private TblServiceTaker serviceRequestCreator;
 
-    @OneToOne
+    @ManyToOne
     private TblTasker choosenTasker;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
