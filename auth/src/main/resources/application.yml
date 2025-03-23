@@ -1,7 +1,7 @@
 server:
   port: 8085
   servlet:
-    context-path: /munbuddies/auth
+    context-path: /auth
   compression:
     enabled: true
     min-response-size: 512
@@ -23,13 +23,6 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
         format_sql: true
-  cloud:
-    gateway:
-      routes:
-        - id: AUTH
-          uri: http://localhost:9090
-          predicates:
-            - Path=/auth/**
   mail:
     host: smtp.gmail.com
     port: 587

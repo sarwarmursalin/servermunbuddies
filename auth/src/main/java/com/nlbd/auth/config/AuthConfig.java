@@ -38,7 +38,7 @@ public class AuthConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         return httpSecurity.csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/getUser", "/api/register", "/api/verify", "/api/forgotPassword", "/api/login", "/api/validateToken").permitAll()
+                        .requestMatchers("/getUser", "/register", "/verify", "/forgotPassword", "/login", "/validateToken").permitAll()
                         .anyRequest().authenticated())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .build();

@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: API-GATEWAY
+  cloud:
+    gateway:
+      routes:
+        - id: AUTH
+          uri: http://localhost:8085
+          predicates:
+            - Path=/auth/**
+          metadata:
+            cors:
+              allowedOrigins: '*'
+              allowedMethods:
+                - GET
+                - POST
+              allowedHeaders: '*'
+              maxAge: 30
+
+        - id: MUNBUDDIES
+          uri: http://localhost:8080
+          predicates:
+            - Path=/munbuddies/**
+          metadata:
+            cors:
+              allowedOrigins: '*'
+              allowedMethods:
+                - GET
+                - POST
+              allowedHeaders: '*'
+              maxAge: 30
+          filters:
+            - AuthenticationFilter
+
+        - id: COMMUNICATION
+          uri: http://localhost:8090
+          predicates:
+            - Path=/communication/**
+          metadata:
+            cors:
+              allowedOrigins: '*'
+              allowedMethods:
+                - GET
+                - POST
+              allowedHeaders: '*'
+              maxAge: 30
+          filters:
+            - AuthenticationFilter
+
+eureka:
+  client:
+    registerWithEureka: true
+    fetchRegistry: true
+    serviceUrl:
+      defaultZone: http://localhost:1010/eureka/
+  instance:
+    hostname: localhost
+
+server:
+  port: 1012
+  servlet:
+    context-path: /
+  compression:
+    enabled: true
+    min-response-size: 2048
+    mime-types: text/html, text/xml, text/plain, text/css, text/javascript, application/javascript, application/json
+
+logging:
+  level:
+    org:
+      springframework:
+        web:
+          filter:
+            CommonsRequestLoggingFilter: DEBUG

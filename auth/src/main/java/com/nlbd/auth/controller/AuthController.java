@@ -26,7 +26,6 @@ import org.springframework.web.bind.annotation.*;
 import java.io.UnsupportedEncodingException;
 
 @RestController
-@RequestMapping("/api")
 @AllArgsConstructor
 @Slf4j
 public class AuthController implements ResponseStatusCode {
@@ -34,11 +33,21 @@ public class AuthController implements ResponseStatusCode {
     private final AuthenticationManager authenticationManager;
 
     @GetMapping("/getUser")
-    public TblUser getUser(@RequestParam String email){
-        TblUser tblUser = authService.getUserWithEmail(email);
-        tblUser.setPassword(null);
+    public Response getUser(@RequestParam String email){
+        try {
+            TblUser tblUser = authService.getUserWithEmail(email);
+            tblUser.setPassword(null);
 
-        return tblUser;
+            return GetUserResponse.builder()
+                    .status(Response.STATUS.OK)
+                    .statusCode(200)
+                    .message("Found the user")
+                    .user(tblUser)
+                    .build();
+        }
+        catch (Exception e){
+            return Response.error("Could not find the user with email " + email);
+        }
     }
 
     private String getSiteURL(HttpServletRequest request) {

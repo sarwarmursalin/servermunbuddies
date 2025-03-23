@@ -1,7 +1,7 @@
 server:
   port: 8080
   servlet:
-    context-path: /servermunbuddies
+    context-path: /munbuddies
   compression:
     enabled: true
     min-response-size: 512
@@ -9,7 +9,7 @@ server:
 
 spring:
   application:
-    name: servermunbuddies
+    name: munbuddies
   datasource:
     url: jdbc:mysql://localhost:3306/munbuddies
     username: root
@@ -23,3 +23,11 @@ spring:
     hibernate:
       #      ddl-auto: update
       ddl-auto: create
+
+  cloud:
+    gateway:
+      routes:
+        - id: MUNBUDDIES
+          uri: http://localhost:8080
+          predicates:
+            - Path=/munbuddies/**
