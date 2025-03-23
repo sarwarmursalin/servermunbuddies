@@ -11,6 +11,7 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Component
@@ -47,36 +48,58 @@ public class DataInitializer implements ApplicationRunner {
     private void createMessages() {
         TblMessageType textMessageType = messageTypeRepository.getReferenceById(1L);
 
+        LocalDateTime nowTime = LocalDateTime.now();
+
         messageRepository.saveAll(List.of(
             TblMessage.builder()
                     .messageType(textMessageType)
                     .message("Hi I am Mamun")
                     .senderId(1L)
+                    .senderName("Mamun")
                     .receiverId(2L)
+                    .receiverName("Nafiz")
+                    .serviceRequestId(1L)
+                    .messageTime(nowTime.minusHours(5))
                     .build(),
             TblMessage.builder()
                     .messageType(textMessageType)
                     .message("Hi I am Tahmid")
                     .senderId(1L)
+                    .senderName("Mamun")
                     .receiverId(2L)
+                    .receiverName("Nafiz")
+                    .serviceRequestId(1L)
+                    .messageTime(nowTime.minusHours(2))
                     .build(),
             TblMessage.builder()
                     .messageType(textMessageType)
                     .message("Hi I am Nafiz")
                     .senderId(1L)
+                    .senderName("Mamun")
                     .receiverId(2L)
+                    .receiverName("Nafiz")
+                    .serviceRequestId(1L)
+                    .messageTime(nowTime.minusHours(3))
                     .build(),
             TblMessage.builder()
                     .messageType(textMessageType)
                     .message("Hi I am Shantonu")
                     .senderId(2L)
+                    .senderName("Nafiz")
                     .receiverId(1L)
+                    .receiverName("Mamun")
+                    .serviceRequestId(2L)
+                    .messageTime(nowTime.minusHours(4))
                     .build(),
             TblMessage.builder()
                     .messageType(textMessageType)
                     .message("Hi I am Sarwar")
                     .senderId(2L)
+                    .senderName("Nafiz")
                     .receiverId(1L)
+                    .receiverName("Mamun")
+                    .serviceRequestId(2L)
+                    .messageTime(nowTime.minusHours(1))
                     .build()
         ));
     }

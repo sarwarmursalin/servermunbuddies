@@ -11,6 +11,8 @@ import java.util.List;
 @Repository
 public interface TblMessageRepository extends JpaRepository<TblMessage, Long> {
     @Query("SELECT ms FROM TblMessage ms " +
-            "WHERE senderId = :userId or receiverId = :userId ")
+            "WHERE senderId = :userId or receiverId = :userId " +
+            "order by messageTime DESC"
+    )
     List<TblMessage> getMessageWhereUserIsInvolved(@Param("userId") long userId);
 }

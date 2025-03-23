@@ -27,8 +27,11 @@ public class MessageService {
                             .id(conversation.getId())
                             .message(conversation.getMessage())
                             .senderId(conversation.getSenderId())
+                            .senderName(conversation.getSenderName())
                             .receiverId(conversation.getReceiverId())
+                            .receiverName(conversation.getReceiverName())
                             .messageType(conversation.getMessageType().getMessageType())
+                            .messageTime(conversation.getMessageTime())
                             .build())
                     .collect(Collectors.toList());
 

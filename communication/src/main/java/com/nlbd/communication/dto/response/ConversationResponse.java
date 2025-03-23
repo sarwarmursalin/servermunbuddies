@@ -3,6 +3,7 @@ package com.nlbd.communication.dto.response;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @EqualsAndHashCode(callSuper = true)
@@ -18,8 +19,11 @@ public class ConversationResponse extends Response{
     public static class Conversation {
         private Long id;
         private Long senderId;
+        private String senderName;
         private Long receiverId;
+        private String receiverName;
         private String messageType;
         private String message;
+        private LocalDateTime messageTime;
     }
 }
