@@ -112,7 +112,7 @@ public class ServiceTakerService {
 
             // Create service request
             TblServiceRequest serviceRequest = new TblServiceRequest();
-            serviceRequest.setName(serviceRequestTitle);
+            serviceRequest.setTitle(serviceRequestTitle);
             serviceRequest.setServiceCategory(category);
             serviceRequest.setServiceStatus(openStatus);
             serviceRequest.setServiceDetails(details);

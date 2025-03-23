@@ -132,7 +132,7 @@ public class DataInitializer implements ApplicationRunner {
 
         serviceRequestRepository.saveAll(List.of(
             TblServiceRequest.builder()
-                    .name("Plumbing needed for my Elezabeth Ave house1")
+                    .title("Plumbing needed for my Elezabeth Ave house1")
                     .serviceCategory(plumbingCategory)
                     .serviceStatus(serviceStatusOpen)
                     .budget(500)
@@ -141,7 +141,7 @@ public class DataInitializer implements ApplicationRunner {
                     .serviceRequestCreator(serviceTaker1)
                     .build(),
                 TblServiceRequest.builder()
-                        .name("Plumbing needed for my Elezabeth Ave house 2")
+                        .title("Plumbing needed for my Elezabeth Ave house 2")
                         .serviceCategory(plumbingCategory)
                         .serviceStatus(serviceStatusOpen)
                         .budget(200)
@@ -150,7 +150,7 @@ public class DataInitializer implements ApplicationRunner {
                         .serviceRequestCreator(serviceTaker1)
                         .build(),
                 TblServiceRequest.builder()
-                        .name("Plumbing needed for my Elezabeth Ave house 3")
+                        .title("Plumbing needed for my Elezabeth Ave house 3")
                         .serviceCategory(plumbingCategory)
                         .serviceStatus(serviceStatusOpen)
                         .budget(300)
@@ -159,7 +159,7 @@ public class DataInitializer implements ApplicationRunner {
                         .serviceRequestCreator(serviceTaker1)
                         .build(),
                 TblServiceRequest.builder()
-                        .name("Plumbing needed for my Elezabeth Ave house 4")
+                        .title("Plumbing needed for my Elezabeth Ave house 4")
                         .serviceCategory(plumbingCategory)
                         .serviceStatus(serviceStatusOpen)
                         .budget(25)
@@ -168,7 +168,7 @@ public class DataInitializer implements ApplicationRunner {
                         .serviceRequestCreator(serviceTaker1)
                         .build(),
                 TblServiceRequest.builder()
-                        .name("Plumbing needed for my Elezabeth Ave house5")
+                        .title("Plumbing needed for my Elezabeth Ave house5")
                         .serviceCategory(plumbingCategory)
                         .serviceStatus(serviceStatusOpen)
                         .budget(40)

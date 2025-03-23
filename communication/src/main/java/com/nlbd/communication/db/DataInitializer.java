@@ -59,6 +59,7 @@ public class DataInitializer implements ApplicationRunner {
                     .receiverId(2L)
                     .receiverName("Nafiz")
                     .serviceRequestId(1L)
+                    .serviceRequestTitle("Plumbing needed for my Elezabeth Ave house1")
                     .messageTime(nowTime.minusHours(5))
                     .isViewed(false)
                     .build(),
@@ -70,6 +71,7 @@ public class DataInitializer implements ApplicationRunner {
                     .receiverId(2L)
                     .receiverName("Nafiz")
                     .serviceRequestId(1L)
+                    .serviceRequestTitle("Plumbing needed for my Elezabeth Ave house1")
                     .messageTime(nowTime.minusHours(2))
                     .isViewed(true)
                     .build(),
@@ -81,6 +83,7 @@ public class DataInitializer implements ApplicationRunner {
                     .receiverId(2L)
                     .receiverName("Nafiz")
                     .serviceRequestId(1L)
+                    .serviceRequestTitle("Plumbing needed for my Elezabeth Ave house1")
                     .messageTime(nowTime.minusHours(3))
                     .isViewed(false)
                     .build(),
@@ -92,6 +95,7 @@ public class DataInitializer implements ApplicationRunner {
                     .receiverId(1L)
                     .receiverName("Mamun")
                     .serviceRequestId(2L)
+                    .serviceRequestTitle("Plumbing needed for my Elezabeth Ave house 2")
                     .messageTime(nowTime.minusHours(4))
                     .isViewed(false)
                     .build(),
@@ -103,6 +107,7 @@ public class DataInitializer implements ApplicationRunner {
                     .receiverId(1L)
                     .receiverName("Mamun")
                     .serviceRequestId(2L)
+                    .serviceRequestTitle("Plumbing needed for my Elezabeth Ave house 2")
                     .messageTime(nowTime.minusHours(1))
                     .isViewed(true)
                     .build()

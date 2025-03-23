@@ -22,15 +22,18 @@ public class TblMessage {
 
     private Long senderId;
 
-    @Column(name="senderName", columnDefinition = "TEXT", length = 100)
+    @Column(name="sender_name", columnDefinition = "TEXT", length = 100)
     private String senderName;
 
     private Long receiverId;
 
-    @Column(name="receiverName", columnDefinition = "TEXT", length = 100)
+    @Column(name="receiver_name", columnDefinition = "TEXT", length = 100)
     private String receiverName;
 
     private Long serviceRequestId;
+
+    @Column(name="service_request_title", columnDefinition = "TEXT", length = 100)
+    private String serviceRequestTitle;
 
     @ManyToOne
     private TblMessageType messageType;

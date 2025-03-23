@@ -20,8 +20,11 @@ public class TblServiceRequest {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="name", columnDefinition = "TEXT", length = 500)
-    private String name;
+    @Column(name="title", columnDefinition = "TEXT", length = 100)
+    private String title;
+
+    @Column(name="description", columnDefinition = "TEXT", length = 1000)
+    private String description;
 
     @ManyToOne
     private TblCategory serviceCategory;

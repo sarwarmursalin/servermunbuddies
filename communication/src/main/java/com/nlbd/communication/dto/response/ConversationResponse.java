@@ -23,6 +23,7 @@ public class ConversationResponse extends Response{
         private Long receiverId;
         private String receiverName;
         private Long serviceRequestId;
+        private String serviceRequestTitle;
         private String messageType;
         private String message;
         private LocalDateTime messageTime;

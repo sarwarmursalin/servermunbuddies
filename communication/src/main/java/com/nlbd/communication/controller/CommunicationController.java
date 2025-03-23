@@ -1,6 +1,7 @@
 package com.nlbd.communication.controller;
 
 import com.nlbd.communication.dto.request.MarkAsReadRequest;
+import com.nlbd.communication.dto.request.SendMessageRequest;
 import com.nlbd.communication.dto.response.ConversationResponse;
 import com.nlbd.communication.dto.response.Response;
 import com.nlbd.communication.service.MessageService;
@@ -34,5 +35,17 @@ public class CommunicationController {
     @PostMapping(value = "/markAsRead", produces = MediaType.APPLICATION_JSON_VALUE)
     public Response markAsRead(@RequestBody MarkAsReadRequest markAsReadRequest) {
         return messageService.markAsRead(markAsReadRequest.getMessageId());
+    }
+
+    @PostMapping(value = "/sendTextMessage", produces = MediaType.APPLICATION_JSON_VALUE)
+    public Response sendTextMessage(@RequestBody SendMessageRequest sendMessageRequest) {
+        return messageService.sendTextMessage(
+                sendMessageRequest.getServiceRequestId(),
+                sendMessageRequest.getServiceRequestTitle(),
+                sendMessageRequest.getMessage(),
+                sendMessageRequest.getSenderId(),
+                sendMessageRequest.getSenderName(),
+                sendMessageRequest.getReceiverId(),
+                sendMessageRequest.getReceiverName());
     }
 }

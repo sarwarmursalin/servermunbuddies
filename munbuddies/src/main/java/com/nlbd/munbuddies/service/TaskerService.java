@@ -47,7 +47,7 @@ public class TaskerService {
         List<JobMatchResponse.JobMatch> jobMatches = matchingJobs.stream()
                 .map(job -> JobMatchResponse.JobMatch.builder()
                         .id(job.getId())
-                        .title(job.getName())
+                        .title(job.getTitle())
                         .description(job.getServiceDetails() != null ? job.getServiceDetails().getDetails() : "")
                         .budget(determineBudget(job))
                         .budgetType(determineBudgetType(job))
