@@ -60,6 +60,7 @@ public class DataInitializer implements ApplicationRunner {
                     .receiverName("Nafiz")
                     .serviceRequestId(1L)
                     .messageTime(nowTime.minusHours(5))
+                    .isViewed(false)
                     .build(),
             TblMessage.builder()
                     .messageType(textMessageType)
@@ -70,6 +71,7 @@ public class DataInitializer implements ApplicationRunner {
                     .receiverName("Nafiz")
                     .serviceRequestId(1L)
                     .messageTime(nowTime.minusHours(2))
+                    .isViewed(true)
                     .build(),
             TblMessage.builder()
                     .messageType(textMessageType)
@@ -80,6 +82,7 @@ public class DataInitializer implements ApplicationRunner {
                     .receiverName("Nafiz")
                     .serviceRequestId(1L)
                     .messageTime(nowTime.minusHours(3))
+                    .isViewed(false)
                     .build(),
             TblMessage.builder()
                     .messageType(textMessageType)
@@ -90,6 +93,7 @@ public class DataInitializer implements ApplicationRunner {
                     .receiverName("Mamun")
                     .serviceRequestId(2L)
                     .messageTime(nowTime.minusHours(4))
+                    .isViewed(false)
                     .build(),
             TblMessage.builder()
                     .messageType(textMessageType)
@@ -100,6 +104,7 @@ public class DataInitializer implements ApplicationRunner {
                     .receiverName("Mamun")
                     .serviceRequestId(2L)
                     .messageTime(nowTime.minusHours(1))
+                    .isViewed(true)
                     .build()
         ));
     }

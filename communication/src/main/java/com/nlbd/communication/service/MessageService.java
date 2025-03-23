@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 public class MessageService {
     private final TblMessageRepository messageRepository;
 
-    public ConversationResponse getMessages(long userId, Integer offset, Integer count) {
+    public ConversationResponse getConversation(long userId, Integer offset, Integer count) {
         try {
             List<TblMessage> messageList = messageRepository.getMessageWhereUserIsInvolved(userId);
 
@@ -30,8 +30,10 @@ public class MessageService {
                             .senderName(conversation.getSenderName())
                             .receiverId(conversation.getReceiverId())
                             .receiverName(conversation.getReceiverName())
+                            .serviceRequestId(conversation.getServiceRequestId())
                             .messageType(conversation.getMessageType().getMessageType())
                             .messageTime(conversation.getMessageTime())
+                            .isViewed(conversation.getIsViewed())
                             .build())
                     .collect(Collectors.toList());
 
@@ -44,6 +46,55 @@ public class MessageService {
         } catch (Exception e) {
             log.error("Error creating service request: {}", e.getMessage(), e);
             throw new RuntimeException("Failed to create service request: " + e.getMessage());
+        }
+    }
+
+    public Response markAsRead(long messageId) {
+        try {
+            TblMessage message = messageRepository.findById(messageId).get();
+
+            message.setIsViewed(true);
+            messageRepository.save(message);
+
+            return Response.builder()
+                    .status(Response.STATUS.OK)
+                    .statusCode(200)
+                    .message("Successfully marked as viewed")
+                    .build();
+        } catch (Exception e) {
+            log.error("Error creating service request: {}", e.getMessage(), e);
+            throw new RuntimeException("Failed to mark message as read: " + e.getMessage());
+        }
+    }
+
+    public ConversationResponse getConversationOfServiceRequest(long serviceRequestId, Integer offset, Integer count) {
+        try {
+            List<TblMessage> messageList = messageRepository.getMessageOfServiceRequest(serviceRequestId);
+
+            List<ConversationResponse.Conversation> conversations = messageList.stream()
+                    .map(conversation -> ConversationResponse.Conversation.builder()
+                            .id(conversation.getId())
+                            .message(conversation.getMessage())
+                            .senderId(conversation.getSenderId())
+                            .senderName(conversation.getSenderName())
+                            .receiverId(conversation.getReceiverId())
+                            .receiverName(conversation.getReceiverName())
+                            .serviceRequestId(conversation.getServiceRequestId())
+                            .messageType(conversation.getMessageType().getMessageType())
+                            .messageTime(conversation.getMessageTime())
+                            .isViewed(conversation.getIsViewed())
+                            .build())
+                    .collect(Collectors.toList());
+
+            return ConversationResponse.builder()
+                    .status(Response.STATUS.OK)
+                    .statusCode(200)
+                    .message("Successfully retrieved conversation list")
+                    .conversationList(conversations)
+                    .build();
+        } catch (Exception e) {
+            log.error("Error to retrieve conversation of service request: {}", e.getMessage(), e);
+            throw new RuntimeException("Failed to retrieve conversation list of service request: " + e.getMessage());
         }
     }
 }

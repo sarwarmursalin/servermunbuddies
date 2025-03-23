@@ -22,8 +22,10 @@ public class ConversationResponse extends Response{
         private String senderName;
         private Long receiverId;
         private String receiverName;
+        private Long serviceRequestId;
         private String messageType;
         private String message;
         private LocalDateTime messageTime;
+        private boolean isViewed;
     }
 }
