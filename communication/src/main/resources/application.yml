@@ -1,0 +1,25 @@
+server:
+  port: 8090
+  servlet:
+    context-path: /communication
+  compression:
+    enabled: true
+    min-response-size: 512
+    mime-types: text/html, text/xml, text/plain, text/css, text/javascript, application/javascript, application/json
+
+spring:
+  application:
+    name: communication
+  datasource:
+    url: jdbc:mysql://localhost:3306/communication
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  #    url: jdbc:postgresql://localhost:5432/munbuddies
+  #    username: postgres
+  #    password: 1234
+  #    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      #      ddl-auto: update
+      ddl-auto: create
