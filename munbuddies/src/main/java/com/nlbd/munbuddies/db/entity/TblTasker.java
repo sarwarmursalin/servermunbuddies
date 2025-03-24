@@ -19,8 +19,10 @@ public class TblTasker {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="name", columnDefinition = "TEXT", length = 500)
-    private String name;
+    @Column(name="full_name", columnDefinition = "TEXT", length = 500)
+    private String fullName;
+
+    private Long userId;
 
     @ManyToOne
     private TblCategory serviceCategory;

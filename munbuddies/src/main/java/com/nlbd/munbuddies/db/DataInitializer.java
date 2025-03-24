@@ -83,10 +83,12 @@ public class DataInitializer implements ApplicationRunner {
 
         serviceTakerRepository.save(
                 TblServiceTaker.builder()
-                        .name("Service taker 1")
+                        .fullName("Mirza Nafiz")
+                        .userId(2L)
                         .serviceTakerProfile(tblServiceTakerProfile)
                         .ratingPointAvg(4.5)
-                        .build());
+                        .build()
+        );
     }
 
     private void createTasker(){
@@ -96,13 +98,15 @@ public class DataInitializer implements ApplicationRunner {
                         .serviceCategoryForTasker(plumbingCategory)
                 .build());
 
-        taskerRepository.save(
+        taskerRepository.saveAll(List.of(
                 TblTasker.builder()
-                        .name("Tasker 1")
+                        .fullName("G M Al Mamun")
+                        .userId(1L)
                         .ratingPointAvg(4.0)
                         .serviceCategory(plumbingCategory)
                         .taskerProfile(tasker1Profile)
                         .build()
+                )
         );
     }
 

@@ -19,8 +19,10 @@ public class TblServiceTaker {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="name", columnDefinition = "TEXT", length = 500)
-    private String name;
+    @Column(name="full_name", columnDefinition = "TEXT", length = 500)
+    private String fullName;
+
+    private Long userId;
 
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private TblServiceTakerProfile serviceTakerProfile;

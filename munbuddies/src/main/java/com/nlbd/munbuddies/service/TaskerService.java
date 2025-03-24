@@ -53,7 +53,7 @@ public class TaskerService {
                         .budgetType(determineBudgetType(job))
                         .serviceRequestId(job.getId())
                         .serviceTakerId(job.getServiceRequestCreator() != null ? job.getServiceRequestCreator().getId() : null)
-                        .serviceTakerName(job.getServiceRequestCreator() != null ? job.getServiceRequestCreator().getName() : "")
+                        .serviceTakerName(job.getServiceRequestCreator() != null ? job.getServiceRequestCreator().getFullName() : "")
                         .categoryId(job.getServiceCategory() != null ? job.getServiceCategory().getId() : null)
                         .categoryName(job.getServiceCategory() != null ? job.getServiceCategory().getCategory() : "")
                         .imageList(job.getServiceDetails() != null ? job.getServiceDetails().getImageList() : "")
