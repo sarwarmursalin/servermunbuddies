@@ -29,7 +29,21 @@ public class TblTaskerProfile {
     private String videoList;
 
     @ManyToOne
-    private TblCategory serviceCategoryForTasker;
+    private TblBudgetType budgetType;
+
+    private float payRate;
+
+    @Column(name="address", columnDefinition = "TEXT", length = 1000)
+    private String address;
+
+    @Column(name="availability_days", columnDefinition = "TEXT", length = 1000)
+    private String availabilityDays;
+
+    @Column(name="provided_service_category", columnDefinition = "TEXT", length = 1000)
+    private String providedServiceCategory;
+
+    @Column(name="avatar", columnDefinition = "TEXT", length = 200)
+    private String avatar;
 
     @Override
     public boolean equals(Object o) {

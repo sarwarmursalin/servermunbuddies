@@ -68,24 +68,26 @@ public class DataInitializer implements ApplicationRunner {
     private void createBudgetType(){
         budgetTypeRepository.saveAll(List.of(
                 TblBudgetType.builder()
-                    .budgetType("Fixed Term")
-                    .build(),
+                        .budgetType("Hourly Rate")
+                        .build(),
                 TblBudgetType.builder()
-                        .budgetType("Hourly")
-                        .build()
+                    .budgetType("Fixed Rate")
+                    .build()
                 ));
     }
 
     private void createServiceTaker(){
         TblServiceTakerProfile tblServiceTakerProfile =
                 serviceTakerProfileRepository.save(TblServiceTakerProfile.builder()
+                        .avatar("https://api.dicebear.com/7.x/miniavs/svg?seed=2")
+                        .address("200 Torbay Road, St.John's, NL, Canada")
                     .build());
 
         serviceTakerRepository.save(
                 TblServiceTaker.builder()
                         .fullName("Mirza Nafiz")
                         .userId(2L)
-                        .serviceTakerProfile(tblServiceTakerProfile)
+                        .userProfile(tblServiceTakerProfile)
                         .ratingPointAvg(4.5)
                         .build()
         );
@@ -93,9 +95,16 @@ public class DataInitializer implements ApplicationRunner {
 
     private void createTasker(){
         TblCategory plumbingCategory = categoryRepository.getReferenceById(1L);
+        TblCategory cookingCategory = categoryRepository.getReferenceById(2L);
+        TblBudgetType hourlyRate = budgetTypeRepository.getReferenceById(1L);
 
         TblTaskerProfile tasker1Profile = taskerProfileRepository.save(TblTaskerProfile.builder()
-                        .serviceCategoryForTasker(plumbingCategory)
+                        .avatar("https://api.dicebear.com/7.x/miniavs/svg?seed=1")
+                        .budgetType(hourlyRate)
+                        .payRate(16)
+                        .address("415 Elizabeth Ave, St.John's, NL, Canada")
+                        .providedServiceCategory(plumbingCategory.getCategory()
+                                + "|" + cookingCategory.getCategory())
                 .build());
 
         taskerRepository.saveAll(List.of(
@@ -104,7 +113,7 @@ public class DataInitializer implements ApplicationRunner {
                         .userId(1L)
                         .ratingPointAvg(4.0)
                         .serviceCategory(plumbingCategory)
-                        .taskerProfile(tasker1Profile)
+                        .userProfile(tasker1Profile)
                         .build()
                 )
         );

@@ -10,4 +10,5 @@ import lombok.experimental.SuperBuilder;
 public class UserDetailsResponse extends Response{
     private String userType;
     private Object userDetails;
+    private Object user;
 }

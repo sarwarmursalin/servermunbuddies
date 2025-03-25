@@ -25,6 +25,12 @@ public class TblServiceTakerProfile {
     @Column(name="video_list", columnDefinition = "TEXT", length = 2000)
     private String videoList;
 
+    @Column(name="address", columnDefinition = "TEXT", length = 1000)
+    private String address;
+
+    @Column(name="avatar", columnDefinition = "TEXT", length = 200)
+    private String avatar;
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

@@ -37,6 +37,7 @@ public class UserDetailsService {
                     return UserDetailsResponse.builder()
                             .userType("Service Taker")
                             .userDetails(serviceTaker)
+                            .user(userResponse.getUser())
                             .build();
                 }
                 else{
@@ -47,6 +48,7 @@ public class UserDetailsService {
                 return UserDetailsResponse.builder()
                         .userType("Tasker")
                         .userDetails(tasker)
+                        .user(userResponse.getUser())
                         .build();
             }
         }

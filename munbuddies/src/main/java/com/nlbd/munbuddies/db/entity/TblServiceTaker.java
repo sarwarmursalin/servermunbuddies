@@ -25,7 +25,7 @@ public class TblServiceTaker {
     private Long userId;
 
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private TblServiceTakerProfile serviceTakerProfile;
+    private TblServiceTakerProfile userProfile;
 
     private double ratingPointAvg;
 

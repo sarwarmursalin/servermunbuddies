@@ -30,7 +30,7 @@ public class TblTasker {
     private double ratingPointAvg;
 
     @OneToOne
-    private TblTaskerProfile taskerProfile;
+    private TblTaskerProfile userProfile;
 
     @Override
     public boolean equals(Object o) {
