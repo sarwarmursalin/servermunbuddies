@@ -6,16 +6,14 @@ import com.nlbd.munbuddies.db.entity.TblServiceRequestDetails;
 import com.nlbd.munbuddies.service.ServiceRequestService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @Slf4j
 @SuppressWarnings("ALL")
+@CrossOrigin(value = {"*"})
 public class ServiceRequestController {
     private final ServiceRequestService serviceRequestService;
 
@@ -25,8 +23,8 @@ public class ServiceRequestController {
 
     @GetMapping(value = "/getServiceRequestFeedForTasker", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<TblServiceRequest> getServiceRequestFeedForTasker(@RequestParam String filter,
-                                        @RequestParam(required = false) Integer offset,
-                                        @RequestParam(required = false) Integer count) {
+                                                                  @RequestParam(required = false) Integer offset,
+                                                                  @RequestParam(required = false) Integer count) {
         return serviceRequestService.getServiceRequestFeedForTasker(filter, offset, count);
     }
 
@@ -35,15 +33,14 @@ public class ServiceRequestController {
         return serviceRequestService.getServiceRequestDetails(id);
     }
 
-    @PostMapping(value = "/bidOnServiceRequest", produces = MediaType.APPLICATION_JSON_VALUE)
-    public TblServiceRequest bidOnServiceRequest(@RequestParam long serviceRequestId,
-                                      @RequestParam long taskerId,
-                                      @RequestParam String bidInfo,
-                                      @RequestParam long bidAmountType,
-                                      @RequestParam float bidAmount) {
-        return serviceRequestService.bidOnServiceRequest(serviceRequestId, taskerId, bidInfo, bidAmountType, bidAmount);
-    }
-
+    /**
+     * Get the list of bids for a specific service request
+     *
+     * @param serviceRequestId The ID of the service request
+     * @param offset Pagination offset
+     * @param count Pagination count
+     * @return List of bids
+     */
     @GetMapping(value = "/getBidList", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<TblBid> getBidList(@RequestParam String serviceRequestId,
                                    @RequestParam(required = false) Integer offset,

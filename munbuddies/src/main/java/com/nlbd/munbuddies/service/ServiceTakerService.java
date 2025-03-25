@@ -70,19 +70,22 @@ public class ServiceTakerService {
     private final TblServiceTakerRepository tblServiceTakerRepository;
     private final TblCategoryRepository tblCategoryRepository;
     private final TblServiceRequestDetailsRepository tblServiceRequestDetailsRepository;
+    // Add this field at the top with other dependencies
+    private final ProgressService progressService;
 
     public ServiceTakerService(TblServiceRequestRepository tblServiceRequestRepository,
                                TblServiceStatusRepository tblServiceStatusRepository,
                                TblBidRepository tblBidRepository,
                                TblServiceTakerRepository tblServiceTakerRepository,
                                TblCategoryRepository tblCategoryRepository,
-                               TblServiceRequestDetailsRepository tblServiceRequestDetailsRepository) {
+                               TblServiceRequestDetailsRepository tblServiceRequestDetailsRepository, ProgressService progressService) {
         this.tblServiceRequestRepository = tblServiceRequestRepository;
         this.tblServiceStatusRepository = tblServiceStatusRepository;
         this.tblBidRepository = tblBidRepository;
         this.tblServiceTakerRepository = tblServiceTakerRepository;
         this.tblCategoryRepository = tblCategoryRepository;
         this.tblServiceRequestDetailsRepository = tblServiceRequestDetailsRepository;
+        this.progressService = progressService;
     }
 
     public TblServiceRequest createServiceRequest(long serviceTakerId, String serviceRequestTitle,
@@ -126,12 +129,41 @@ public class ServiceTakerService {
         }
     }
 
+    // Replace your existing acceptBid method or update it if you have implementation:
     public TblServiceRequest acceptBid(long serviceRequestId, long bidId) {
-        TblServiceRequest tblServiceRequest = null;
-        tblServiceRequest.setServiceStatus(new TblServiceStatus());
-        tblServiceRequest.setChoosenTasker(tblBidRepository.findById(1L).get().getTasker());
+        try {
+            // Get the service request
+            TblServiceRequest serviceRequest = tblServiceRequestRepository.findById(serviceRequestId)
+                    .orElseThrow(() -> new RuntimeException("Service request not found with ID: " + serviceRequestId));
 
-        return null;
+            // Get the bid
+            TblBid bid = tblBidRepository.findById(bidId)
+                    .orElseThrow(() -> new RuntimeException("Bid not found with ID: " + bidId));
+
+            // Set chosen tasker
+            serviceRequest.setChoosenTasker(bid.getTasker());
+
+            // Update service status (assuming ID 2 is "IN_PROGRESS" status)
+            TblServiceStatus inProgressStatus = tblServiceStatusRepository.findById(2L)
+                    .orElseGet(() -> {
+                        TblServiceStatus status = new TblServiceStatus();
+                        status.setServiceStatus("IN_PROGRESS");
+                        return tblServiceStatusRepository.save(status);
+                    });
+
+            serviceRequest.setServiceStatus(inProgressStatus);
+
+            // Save and return
+            TblServiceRequest updatedRequest = tblServiceRequestRepository.save(serviceRequest);
+
+            // Initialize task progress
+            progressService.initializeTaskProgress(updatedRequest);
+
+            return updatedRequest;
+        } catch (Exception e) {
+            log.error("Error accepting bid: {}", e.getMessage(), e);
+            throw new RuntimeException("Failed to accept bid: " + e.getMessage());
+        }
     }
 
     public TblServiceRequest rateServiceTaker(long serviceRequestId, int rate, String comment) {

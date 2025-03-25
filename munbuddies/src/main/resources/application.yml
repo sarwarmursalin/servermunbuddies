@@ -19,10 +19,19 @@ spring:
 #    username: postgres
 #    password: 1234
 #    driver-class-name: org.postgresql.Driver
+#  jpa:
+#    hibernate:
+#      #      ddl-auto: update
+##      ddl-auto: create
+#      ddl-auto: create-drop
   jpa:
     hibernate:
-      #      ddl-auto: update
-      ddl-auto: create
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+    show-sql: true
+
 
   cloud:
     gateway:

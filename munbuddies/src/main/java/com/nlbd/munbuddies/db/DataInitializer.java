@@ -2,6 +2,7 @@ package com.nlbd.munbuddies.db;
 
 import com.nlbd.munbuddies.db.entity.*;
 import com.nlbd.munbuddies.db.repository.*;
+import com.nlbd.munbuddies.service.ProgressService;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,6 +25,9 @@ public class DataInitializer implements ApplicationRunner {
     private final TblTaskerProfileRepository taskerProfileRepository;
     private final TblServiceRequestRepository serviceRequestRepository;
     private final TblServiceRequestDetailsRepository serviceRequestDetailsRepository;
+    // Add this field at the top with other dependencies
+    private final ProgressService progressService;
+    private final TblBidAmountTypeRepository tblBidAmountTypeRepository;
 
     @Transactional
     @Override
@@ -31,9 +35,13 @@ public class DataInitializer implements ApplicationRunner {
         createCategory();
         createServiceStatus();
         createBudgetType();
+        createBidAmountType(); // Add this line
         createServiceTaker();
         createTasker();
         createServiceRequest();
+
+        // Add this line
+        progressService.initializeTaskProgressStates();
     }
 
     private void createCategory(){
@@ -59,10 +67,18 @@ public class DataInitializer implements ApplicationRunner {
                 ));
     }
 
-    private void createServiceStatus(){
-        serviceStatusRepository.save(TblServiceStatus.builder()
+    private void createServiceStatus() {
+        serviceStatusRepository.saveAll(List.of(
+                TblServiceStatus.builder()
                         .serviceStatus("OPEN")
-                .build());
+                        .build(),
+                TblServiceStatus.builder()
+                        .serviceStatus("IN_PROGRESS")
+                        .build(),
+                TblServiceStatus.builder()
+                        .serviceStatus("COMPLETED")
+                        .build()
+        ));
     }
 
     private void createBudgetType(){
@@ -188,6 +204,18 @@ public class DataInitializer implements ApplicationRunner {
                         .budgetType(hourly)
                         .serviceDetails(serviceRequestDetails5)
                         .serviceRequestCreator(serviceTaker1)
+                        .build()
+        ));
+    }
+
+
+    private void createBidAmountType() {
+        tblBidAmountTypeRepository.saveAll(List.of(
+                TblBidAmountType.builder()
+                        .name("Fixed")
+                        .build(),
+                TblBidAmountType.builder()
+                        .name("Hourly")
                         .build()
         ));
     }
