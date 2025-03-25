@@ -4,6 +4,7 @@ import com.nlbd.munbuddies.db.entity.*;
 import com.nlbd.munbuddies.db.repository.*;
 import com.nlbd.munbuddies.dto.response.JobMatchResponse;
 import com.nlbd.munbuddies.dto.response.Response;
+import com.nlbd.munbuddies.dto.response.UserDetailsResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
