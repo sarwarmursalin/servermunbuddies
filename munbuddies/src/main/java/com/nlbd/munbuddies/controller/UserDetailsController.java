@@ -22,4 +22,9 @@ public class UserDetailsController {
     public Response getUserDetails(@RequestParam String email) {
         return userDetailsService.getUserDetails(email);
     }
+
+    @GetMapping(value = "/getUserAvatarUrl", produces = MediaType.APPLICATION_JSON_VALUE)
+    public Response getUserAvatarUrl(@RequestParam Long userId) {
+        return userDetailsService.getUserAvatarUrl(userId);
+    }
 }

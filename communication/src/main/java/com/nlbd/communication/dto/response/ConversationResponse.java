@@ -20,6 +20,7 @@ public class ConversationResponse extends Response{
         private Long id;
         private Long senderId;
         private String senderName;
+        private String senderAvatar;
         private Long receiverId;
         private String receiverName;
         private Long serviceRequestId;

@@ -6,6 +6,7 @@ import com.nlbd.munbuddies.db.repository.TblServiceTakerRepository;
 import com.nlbd.munbuddies.db.repository.TblTaskerRepository;
 import com.nlbd.munbuddies.dto.UserResponse;
 import com.nlbd.munbuddies.dto.response.Response;
+import com.nlbd.munbuddies.dto.response.UserAvatarResponse;
 import com.nlbd.munbuddies.dto.response.UserDetailsResponse;
 import com.nlbd.munbuddies.utils.RestClient;
 import lombok.AllArgsConstructor;
@@ -49,6 +50,34 @@ public class UserDetailsService {
                         .userType("Tasker")
                         .userDetails(tasker)
                         .user(userResponse.getUser())
+                        .build();
+            }
+        }
+        catch (Exception e){
+            return UserDetailsResponse.error("Could not find user details for userId " + userId + ". exception = " + e.getMessage());
+        }
+    }
+
+    public Response getUserAvatarUrl(long userId) {
+        try {
+            TblTasker tasker = taskerRepository.findByUserId(userId);
+            if(tasker == null) {
+                TblServiceTaker serviceTaker = serviceTakerRepository.findByUserId(userId);
+
+                if(serviceTaker != null) {
+                    return UserAvatarResponse.builder()
+                            .userId(userId)
+                            .userAvatarUrl(serviceTaker.getUserProfile().getAvatar())
+                            .build();
+                }
+                else{
+                    return UserDetailsResponse.error("Could not find user details for userId " + userId);
+                }
+            }
+            else{
+                return UserAvatarResponse.builder()
+                        .userId(userId)
+                        .userAvatarUrl(tasker.getUserProfile().getAvatar())
                         .build();
             }
         }
