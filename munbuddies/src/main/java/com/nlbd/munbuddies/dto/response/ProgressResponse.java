@@ -18,6 +18,8 @@ public class ProgressResponse extends Response {
     private String currentState;
     private int currentStateOrder;
     private LocalDateTime lastUpdated;
+    private boolean canReviewTasker; // New field
+    private boolean hasReviewedTasker; // New field
 
     @Data
     @Builder
