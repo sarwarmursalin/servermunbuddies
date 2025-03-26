@@ -2,6 +2,9 @@ package com.nlbd.munbuddies.service;
 
 import com.nlbd.munbuddies.db.entity.*;
 import com.nlbd.munbuddies.db.repository.*;
+import com.nlbd.munbuddies.dto.response.AllTaskCategoryResponse;
+import com.nlbd.munbuddies.dto.response.Response;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -9,6 +12,7 @@ import java.util.List;
 
 @Service
 @Slf4j
+@AllArgsConstructor
 @SuppressWarnings("ALL")
 public class ServiceRequestService {
     private final TblServiceRequestRepository tblServiceRequestRepository;
@@ -18,22 +22,7 @@ public class ServiceRequestService {
     private final TblServiceMilestoneRepository tblServiceMilestoneRepository;
     private final TblServiceStatusRepository tblServiceStatusRepository;
     private final TblTaskerRepository tblTaskerRepository;
-
-    public ServiceRequestService(TblServiceRequestRepository tblServiceRequestRepository,
-                                 TblServiceRequestDetailsRepository tblServiceRequestDetailsRepository,
-                                 TblBidRepository tblBidRepository,
-                                 TblBidAmountTypeRepository tblBidAmountTypeRepository,
-                                 TblServiceMilestoneRepository tblServiceMilestoneRepository,
-                                 TblServiceStatusRepository tblServiceStatusRepository,
-                                 TblTaskerRepository tblTaskerRepository) {
-        this.tblServiceRequestRepository = tblServiceRequestRepository;
-        this.tblServiceRequestDetailsRepository = tblServiceRequestDetailsRepository;
-        this.tblBidRepository = tblBidRepository;
-        this.tblBidAmountTypeRepository = tblBidAmountTypeRepository;
-        this.tblServiceMilestoneRepository = tblServiceMilestoneRepository;
-        this.tblServiceStatusRepository = tblServiceStatusRepository;
-        this.tblTaskerRepository = tblTaskerRepository;
-    }
+    private final TblCategoryRepository tblCategoryRepository;
 
     public List<TblServiceRequest> getServiceRequestFeedForTasker(String filter, Integer offset, Integer count){
         return tblServiceRequestRepository.findAll();
@@ -117,5 +106,12 @@ public class ServiceRequestService {
             log.error("Error getting bid list: {}", e.getMessage(), e);
             throw new RuntimeException("Failed to get bid list: " + e.getMessage());
         }
+    }
+
+    public Response getServiceCategories() {
+        List<TblCategory> allCategories = tblCategoryRepository.findAll();
+        return AllTaskCategoryResponse.builder()
+                .allTaskCategoryList(allCategories)
+                .build();
     }
 }

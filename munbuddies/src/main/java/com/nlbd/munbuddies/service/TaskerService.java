@@ -22,6 +22,7 @@ public class TaskerService {
     private final TblServiceStatusRepository tblServiceStatusRepository;
     private final TblTaskerRepository tblTaskerRepository;
     private final TblServiceRequestProgressRepository serviceRequestProgressRepository;
+    private final TblServiceTakerRepository tblServiceTakerRepository;
 
     /**
      * Gets all jobs that match a tasker's skills
@@ -36,6 +37,45 @@ public class TaskerService {
 
         // Get matching jobs
         List<TblServiceRequest> matchingJobs = tblServiceRequestRepository.findMatchingJobsForTasker(taskerId);
+
+//        HashMap<Long, TblTaskProgressState> serviceRequestProgressHashMap = new HashMap<>();
+//        for(TblServiceRequest serviceRequest : matchingJobs){
+//            serviceRequestProgressHashMap.put(serviceRequest.getId(), serviceRequestProgressRepository.findByServiceRequestId(serviceRequest.getId()).getCurrentState());
+//        }
+
+        // Map to response objects
+        List<JobMatchResponse.JobMatch> jobMatches = matchingJobs.stream()
+                .map(job -> JobMatchResponse.JobMatch.builder()
+                        .id(job.getId())
+                        .title(job.getTitle())
+                        .description(job.getServiceDetails() != null ? job.getServiceDetails().getDetails() : "")
+                        .budget(determineBudget(job))
+                        .budgetType(determineBudgetType(job))
+//                        .currentTaskProgressState(serviceRequestProgressHashMap.get(job.getId()))
+                        .serviceRequestId(job.getId())
+                        .serviceTakerId(job.getServiceRequestCreator() != null ? job.getServiceRequestCreator().getId() : null)
+                        .serviceTakerName(job.getServiceRequestCreator() != null ? job.getServiceRequestCreator().getFullName() : "")
+                        .categoryId(job.getServiceCategory() != null ? job.getServiceCategory().getId() : null)
+                        .categoryName(job.getServiceCategory() != null ? job.getServiceCategory().getCategory() : "")
+                        .imageList(job.getServiceDetails() != null ? job.getServiceDetails().getImageList() : "")
+                        .build())
+                .collect(Collectors.toList());
+
+        return JobMatchResponse.builder()
+                .status(Response.STATUS.OK)
+                .statusCode(200)
+                .message("Successfully retrieved matching jobs")
+                .matches(jobMatches)
+                .build();
+    }
+
+    public JobMatchResponse getMyPostedJobsAsAServiceTaker(Long serviceTakerId) {
+        // Verify tasker exists
+        TblServiceTaker tasker = tblServiceTakerRepository.findById(serviceTakerId)
+                .orElseThrow(() -> new RuntimeException("Service Taker not found with ID: " + serviceTakerId));
+
+        // Get matching jobs
+        List<TblServiceRequest> matchingJobs = tblServiceRequestRepository.findMyPostedJobsAsAServiceTaker(serviceTakerId);
 
 //        HashMap<Long, TblTaskProgressState> serviceRequestProgressHashMap = new HashMap<>();
 //        for(TblServiceRequest serviceRequest : matchingJobs){

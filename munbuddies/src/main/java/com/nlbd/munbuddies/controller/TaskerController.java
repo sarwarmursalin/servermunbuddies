@@ -36,6 +36,11 @@ public class TaskerController {
         return taskerService.getMatchingJobs(taskerId);
     }
 
+    @GetMapping(value = "/getMyPostedJobsAsAServiceTaker", produces = MediaType.APPLICATION_JSON_VALUE)
+    public JobMatchResponse getMyPostedJobsAsAServiceTaker(@RequestParam long serviceTakerId) {
+        return taskerService.getMatchingJobs(serviceTakerId);
+    }
+
     /**
      * Submit a proposal/bid on a service request
      * This is an action performed by a Tasker

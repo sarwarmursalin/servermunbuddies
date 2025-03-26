@@ -25,6 +25,10 @@ public interface TblServiceRequestRepository extends JpaRepository<TblServiceReq
     List<TblServiceRequest> findMatchingJobsForTasker(@Param("taskerId") Long taskerId);
 
     @Query("SELECT sr FROM TblServiceRequest sr " +
+            "WHERE sr.serviceRequestCreator.id = :serviceTakerId ")
+    List<TblServiceRequest> findMyPostedJobsAsAServiceTaker(@Param("serviceTakerId") Long serviceTakerId);
+
+    @Query("SELECT sr FROM TblServiceRequest sr " +
             "WHERE sr.choosenTasker.id = :taskerId ")
     List<TblServiceRequest> findServiceRequestWhereIAmChosenTasker(@Param("taskerId") Long taskerId);
 

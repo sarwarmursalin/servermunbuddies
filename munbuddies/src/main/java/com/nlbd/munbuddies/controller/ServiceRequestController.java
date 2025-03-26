@@ -3,6 +3,7 @@ package com.nlbd.munbuddies.controller;
 import com.nlbd.munbuddies.db.entity.TblBid;
 import com.nlbd.munbuddies.db.entity.TblServiceRequest;
 import com.nlbd.munbuddies.db.entity.TblServiceRequestDetails;
+import com.nlbd.munbuddies.dto.response.Response;
 import com.nlbd.munbuddies.service.ServiceRequestService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
@@ -46,5 +47,10 @@ public class ServiceRequestController {
                                    @RequestParam(required = false) Integer offset,
                                    @RequestParam(required = false) Integer count) {
         return serviceRequestService.getBidList(serviceRequestId, offset, count);
+    }
+
+    @GetMapping(value = "/getServiceCategories", produces = MediaType.APPLICATION_JSON_VALUE)
+    public Response getServiceCategories() {
+        return serviceRequestService.getServiceCategories();
     }
 }
