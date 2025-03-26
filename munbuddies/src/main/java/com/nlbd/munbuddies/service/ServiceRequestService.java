@@ -3,6 +3,7 @@ package com.nlbd.munbuddies.service;
 import com.nlbd.munbuddies.db.entity.*;
 import com.nlbd.munbuddies.db.repository.*;
 import com.nlbd.munbuddies.dto.response.AllTaskCategoryResponse;
+import com.nlbd.munbuddies.dto.response.BidListResponse;
 import com.nlbd.munbuddies.dto.response.Response;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -28,8 +29,8 @@ public class ServiceRequestService {
         return tblServiceRequestRepository.findAll();
     }
 
-    public TblServiceRequestDetails getServiceRequestDetails(long id){
-        return tblServiceRequestDetailsRepository.findById(id)
+    public TblServiceRequest getServiceRequest(long id){
+        return tblServiceRequestRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Service request details not found with ID: " + id));
     }
 
@@ -83,7 +84,7 @@ public class ServiceRequestService {
         }
     }
 
-    public List<TblBid> getBidList(String serviceRequestId, Integer offset, Integer count) {
+    public Response getBidList(String serviceRequestId, Integer offset, Integer count) {
         try {
             Long requestId = Long.parseLong(serviceRequestId);
             TblServiceRequest serviceRequest = tblServiceRequestRepository.findById(requestId)
@@ -95,11 +96,15 @@ public class ServiceRequestService {
             if (offset != null && count != null && offset >= 0 && count > 0 && bids != null) {
                 int endIndex = Math.min(offset + count, bids.size());
                 if (offset < bids.size()) {
-                    return bids.subList(offset, endIndex);
+                    return BidListResponse.builder()
+                            .bidList(bids.subList(offset, endIndex))
+                            .build();
                 }
             }
 
-            return bids;
+            return BidListResponse.builder()
+                    .bidList(bids)
+                    .build();
         } catch (NumberFormatException e) {
             throw new RuntimeException("Invalid service request ID: " + serviceRequestId);
         } catch (Exception e) {
