@@ -1,8 +1,6 @@
 package com.nlbd.munbuddies.controller;
 
-import com.nlbd.munbuddies.db.entity.TblBid;
 import com.nlbd.munbuddies.db.entity.TblServiceRequest;
-import com.nlbd.munbuddies.db.entity.TblServiceRequestDetails;
 import com.nlbd.munbuddies.dto.response.Response;
 import com.nlbd.munbuddies.service.ServiceRequestService;
 import lombok.extern.slf4j.Slf4j;
@@ -29,9 +27,9 @@ public class ServiceRequestController {
         return serviceRequestService.getServiceRequestFeedForTasker(filter, offset, count);
     }
 
-    @GetMapping(value = "/getServiceRequestDetails", produces = MediaType.APPLICATION_JSON_VALUE)
-    public TblServiceRequestDetails getServiceRequestDetails(@RequestParam long id) {
-        return serviceRequestService.getServiceRequestDetails(id);
+    @GetMapping(value = "/getServiceRequest", produces = MediaType.APPLICATION_JSON_VALUE)
+    public TblServiceRequest getServiceRequest(@RequestParam long id) {
+        return serviceRequestService.getServiceRequest(id);
     }
 
     /**
@@ -43,9 +41,9 @@ public class ServiceRequestController {
      * @return List of bids
      */
     @GetMapping(value = "/getBidList", produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<TblBid> getBidList(@RequestParam String serviceRequestId,
-                                   @RequestParam(required = false) Integer offset,
-                                   @RequestParam(required = false) Integer count) {
+    public Response getBidList(@RequestParam String serviceRequestId,
+                                      @RequestParam(required = false) Integer offset,
+                                      @RequestParam(required = false) Integer count) {
         return serviceRequestService.getBidList(serviceRequestId, offset, count);
     }
 
