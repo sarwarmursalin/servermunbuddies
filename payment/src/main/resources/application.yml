@@ -31,3 +31,6 @@ spring:
         #        debug: true
         transport:
           protocol: smtp
+stripe:
+  secret: sk_test_51R574F2Ln3gr4U14zhVArXrxQYPiYPUZmPXKDYG5yaj1qsrlZbBPrV2VmplSuNt1siDbmGksLFJABUMSdY1oHuw500fRagEc4p
+  publishable: pk_test_51R574F2Ln3gr4U14LKtrgFH4A5XBl6p92uJQQEJdYb1dFsRZMatr361hnbAE88mtF0S4T2HFFRbZPTdzrZMsDsMV00wq1QUHTh

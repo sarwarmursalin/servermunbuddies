@@ -1,12 +1,53 @@
 package com.nlbd.payment.service;
 
-import lombok.AllArgsConstructor;
+import com.nlbd.payment.dto.request.PaymentSessionRequest;
+import com.nlbd.payment.dto.response.StripeResponse;
+import com.stripe.Stripe;
+import com.stripe.exception.StripeException;
+import com.stripe.model.checkout.Session;
+import com.stripe.param.checkout.SessionCreateParams;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class PaymentService {
-    // You shall keep in mind the SOLID principles in coding of this service.
-    // Please use DIP, Factory pattern here
-    // Also write JUnit test cases for this service. Use TDD(Test driven development) please
+    @Value("${stripe.secret}")
+    private String secret;
+
+    public StripeResponse getPaymentSession(PaymentSessionRequest request) {
+        Stripe.apiKey = secret;
+        SessionCreateParams.LineItem.PriceData.ProductData productData = SessionCreateParams.LineItem.PriceData.ProductData.builder()
+                .setName(request.getServiceTitle()).build();
+
+        SessionCreateParams.LineItem.PriceData priceData = SessionCreateParams.LineItem.PriceData.builder()
+                .setCurrency(request.getCurrency())
+                .setUnitAmount(request.getAmount())
+                .setProductData(productData).build();
+
+        SessionCreateParams.LineItem lineItem = SessionCreateParams.LineItem.builder()
+                .setQuantity(request.getQty())
+                .setPriceData(priceData).build();
+
+        SessionCreateParams params = SessionCreateParams.builder()
+                .setMode(SessionCreateParams.Mode.PAYMENT)
+                .setSuccessUrl("http://localhost:8080/success")
+                .setCancelUrl("http://localhost:8080/cancel")
+                .addLineItem(lineItem)
+                .build();
+
+        Session session = null;
+        try {
+            session = Session.create(params);
+        } catch (StripeException e) {
+            System.out.println(e.getMessage());
+        }
+        return StripeResponse.builder()
+                .status("Success")
+                .message("Payment session created")
+                .sessionId(session.getId())
+                .sessionUrl(session.getUrl())
+                .build();
+    }
 }
