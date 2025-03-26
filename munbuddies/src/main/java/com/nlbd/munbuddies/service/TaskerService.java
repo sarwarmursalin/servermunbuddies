@@ -4,31 +4,24 @@ import com.nlbd.munbuddies.db.entity.*;
 import com.nlbd.munbuddies.db.repository.*;
 import com.nlbd.munbuddies.dto.response.JobMatchResponse;
 import com.nlbd.munbuddies.dto.response.Response;
-import com.nlbd.munbuddies.dto.response.UserDetailsResponse;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
 @Slf4j
+@AllArgsConstructor
 @SuppressWarnings("ALL")
 public class TaskerService {
     private final TblServiceRequestRepository tblServiceRequestRepository;
     private final TblTaskerProfileRepository tblTaskerProfileRepository;
     private final TblServiceStatusRepository tblServiceStatusRepository;
     private final TblTaskerRepository tblTaskerRepository;
-
-    public TaskerService(TblServiceRequestRepository tblServiceRequestRepository,
-                         TblTaskerProfileRepository tblTaskerProfileRepository,
-                         TblServiceStatusRepository tblServiceStatusRepository,
-                         TblTaskerRepository tblTaskerRepository) {
-        this.tblServiceRequestRepository = tblServiceRequestRepository;
-        this.tblTaskerProfileRepository = tblTaskerProfileRepository;
-        this.tblServiceStatusRepository = tblServiceStatusRepository;
-        this.tblTaskerRepository = tblTaskerRepository;
-    }
+    private final TblServiceRequestProgressRepository serviceRequestProgressRepository;
 
     /**
      * Gets all jobs that match a tasker's skills
@@ -44,6 +37,11 @@ public class TaskerService {
         // Get matching jobs
         List<TblServiceRequest> matchingJobs = tblServiceRequestRepository.findMatchingJobsForTasker(taskerId);
 
+//        HashMap<Long, TblTaskProgressState> serviceRequestProgressHashMap = new HashMap<>();
+//        for(TblServiceRequest serviceRequest : matchingJobs){
+//            serviceRequestProgressHashMap.put(serviceRequest.getId(), serviceRequestProgressRepository.findByServiceRequestId(serviceRequest.getId()).getCurrentState());
+//        }
+
         // Map to response objects
         List<JobMatchResponse.JobMatch> jobMatches = matchingJobs.stream()
                 .map(job -> JobMatchResponse.JobMatch.builder()
@@ -52,6 +50,7 @@ public class TaskerService {
                         .description(job.getServiceDetails() != null ? job.getServiceDetails().getDetails() : "")
                         .budget(determineBudget(job))
                         .budgetType(determineBudgetType(job))
+//                        .currentTaskProgressState(serviceRequestProgressHashMap.get(job.getId()))
                         .serviceRequestId(job.getId())
                         .serviceTakerId(job.getServiceRequestCreator() != null ? job.getServiceRequestCreator().getId() : null)
                         .serviceTakerName(job.getServiceRequestCreator() != null ? job.getServiceRequestCreator().getFullName() : "")
@@ -119,5 +118,46 @@ public class TaskerService {
         tblServiceRequest.getServiceDetails().setCompletionCommentForServiceTaker(suggestion);
 
         return tblServiceRequestRepository.save(tblServiceRequest);
+    }
+
+    public Response getMyTasksAsTasker(long taskerId, Integer offset, Integer count) {
+        // Verify tasker exists
+        try {
+            List<TblServiceRequest> serviceRequestList = tblServiceRequestRepository.findServiceRequestWhereIAmChosenTasker(taskerId);
+
+//            HashMap<Long, TblTaskProgressState> serviceRequestProgressHashMap = new HashMap<>();
+//            for(TblServiceRequest serviceRequest : serviceRequestList){
+//                serviceRequestProgressHashMap.put(serviceRequest.getId(), serviceRequestProgressRepository.findByServiceRequestId(serviceRequest.getId()).getCurrentState());
+//            }
+
+            // Map to response objects
+            List<JobMatchResponse.JobMatch> jobMatches = serviceRequestList.stream()
+                    .map(job -> JobMatchResponse.JobMatch.builder()
+                            .id(job.getId())
+                            .title(job.getTitle())
+                            .description(job.getServiceDetails() != null ? job.getServiceDetails().getDetails() : "")
+                            .budget(determineBudget(job))
+                            .budgetType(determineBudgetType(job))
+//                            .currentTaskProgressState(serviceRequestProgressHashMap.get(job.getId()))
+                            .serviceRequestId(job.getId())
+                            .serviceTakerId(job.getServiceRequestCreator() != null ? job.getServiceRequestCreator().getId() : null)
+                            .serviceTakerName(job.getServiceRequestCreator() != null ? job.getServiceRequestCreator().getFullName() : "")
+                            .categoryId(job.getServiceCategory() != null ? job.getServiceCategory().getId() : null)
+                            .categoryName(job.getServiceCategory() != null ? job.getServiceCategory().getCategory() : "")
+                            .imageList(job.getServiceDetails() != null ? job.getServiceDetails().getImageList() : "")
+                            .build())
+                    .collect(Collectors.toList());
+
+            return JobMatchResponse.builder()
+                    .status(Response.STATUS.OK)
+                    .statusCode(200)
+                    .message("Successfully retrieved matching jobs")
+                    .matches(jobMatches)
+                    .build();
+        }
+        catch (Exception e){
+            e.printStackTrace();
+            return Response.error("Could not fetch service requests for tasker");
+        }
     }
 }

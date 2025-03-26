@@ -1,5 +1,6 @@
 package com.nlbd.munbuddies.dto.response;
 
+import com.nlbd.munbuddies.db.entity.TblTaskProgressState;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -25,6 +26,7 @@ public class JobMatchResponse extends Response {
         private String description;
         private String budget;
         private String budgetType; // "Fixed Term" or "Hourly"
+        private TblTaskProgressState currentTaskProgressState;
         private Long serviceRequestId;
         private Long serviceTakerId;
         private String serviceTakerName;

@@ -108,6 +108,14 @@ public class TaskerController {
         return taskerService.getTaskerTaskList(filter, serviceStatus, offset, count);
     }
 
+    // Existing methods
+    @GetMapping(value = "/getMyTasksAsTasker", produces = MediaType.APPLICATION_JSON_VALUE)
+    public Response getMyTasksAsTasker(@RequestParam long taskerId,
+                                             @RequestParam(required = false) Integer offset,
+                                             @RequestParam(required = false) Integer count) {
+        return taskerService.getMyTasksAsTasker(taskerId, offset, count);
+    }
+
     @PostMapping(value = "/updateTaskerProfile", produces = MediaType.APPLICATION_JSON_VALUE)
     public TblTasker updateTaskerProfile(@RequestParam long taskerId,
                                          @RequestParam String capability,
