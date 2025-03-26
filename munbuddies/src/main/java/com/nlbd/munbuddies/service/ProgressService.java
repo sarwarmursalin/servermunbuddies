@@ -24,6 +24,8 @@ public class ProgressService {
     private final TblTaskerRepository taskerRepository;
     private final TblServiceTakerRepository serviceTakerRepository;
     private final TblServiceStatusRepository serviceStatusRepository;
+    // Add this line:
+    private final TblTaskerReviewStatusRepository taskerReviewStatusRepository;
 
     /**
      * Initialize database with task progress states
@@ -189,6 +191,28 @@ public class ProgressService {
                     })
                     .collect(Collectors.toList());
 
+            // Check if the task is completed and eligible for review
+            boolean isCompleted = progress.getCurrentState().getStateName().equals("Task Completed");
+            boolean canReview = false;
+            boolean hasReviewed = false;
+
+            if (isCompleted && isServiceTaker) {
+                // Check if the user is the service taker who created the request
+                TblServiceTaker serviceTaker = serviceTakerRepository.findByUserId(userId);
+                boolean isRequestCreator = serviceRequest.getServiceRequestCreator().getId().equals(serviceTaker.getId());
+
+                if (isRequestCreator) {
+                    // Check if a review has already been submitted
+                    TblTaskerReviewStatus reviewStatus = taskerReviewStatusRepository.findByServiceRequestId(serviceRequestId);
+                    if (reviewStatus == null || !reviewStatus.isReviewSubmitted()) {
+                        canReview = true;
+                    } else {
+                        hasReviewed = true;
+                    }
+                }
+            }
+
+
             return ProgressResponse.builder()
                     .status(Response.STATUS.OK)
                     .statusCode(200)
@@ -197,6 +221,8 @@ public class ProgressService {
                     .currentState(progress.getCurrentState().getStateName())
                     .currentStateOrder(progress.getCurrentState().getStateOrder())
                     .lastUpdated(progress.getLastUpdated())
+                    .canReviewTasker(canReview)
+                    .hasReviewedTasker(hasReviewed)
                     .build();
 
         } catch (Exception e) {

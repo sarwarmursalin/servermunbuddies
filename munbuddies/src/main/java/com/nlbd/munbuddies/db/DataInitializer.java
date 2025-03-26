@@ -28,6 +28,8 @@ public class DataInitializer implements ApplicationRunner {
     // Add this field at the top with other dependencies
     private final ProgressService progressService;
     private final TblBidAmountTypeRepository tblBidAmountTypeRepository;
+    private final TblTaskerReviewStatusRepository taskerReviewStatusRepository;
+
 
     @Transactional
     @Override
