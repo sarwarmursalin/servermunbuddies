@@ -38,7 +38,7 @@ public class TaskerController {
 
     @GetMapping(value = "/getMyPostedJobsAsAServiceTaker", produces = MediaType.APPLICATION_JSON_VALUE)
     public JobMatchResponse getMyPostedJobsAsAServiceTaker(@RequestParam long serviceTakerId) {
-        return taskerService.getMatchingJobs(serviceTakerId);
+        return taskerService.getMyPostedJobsAsAServiceTaker(serviceTakerId);
     }
 
     /**
