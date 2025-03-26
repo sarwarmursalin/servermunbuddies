@@ -25,6 +25,7 @@ public class ProgressResponse extends Response {
     public static class ProgressState {
         private Long id;
         private String name;
+        private String description;
         private Integer order;
         private boolean isCurrentState;
         private boolean isCompleted;

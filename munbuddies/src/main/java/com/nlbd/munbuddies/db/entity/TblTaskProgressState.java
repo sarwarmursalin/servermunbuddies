@@ -22,6 +22,9 @@ public class TblTaskProgressState {
     @Column(name="state_name", columnDefinition = "TEXT", length = 100)
     private String stateName;
 
+    @Column(name="description", columnDefinition = "TEXT", length = 500)
+    private String description;
+
     @Column(name="state_order")
     private Integer stateOrder;
 
