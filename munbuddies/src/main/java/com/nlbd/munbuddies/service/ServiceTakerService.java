@@ -57,11 +57,13 @@ package com.nlbd.munbuddies.service;
 
 import com.nlbd.munbuddies.db.entity.*;
 import com.nlbd.munbuddies.db.repository.*;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 @Service
 @Slf4j
+@AllArgsConstructor
 @SuppressWarnings("ALL")
 public class ServiceTakerService {
     private final TblServiceRequestRepository tblServiceRequestRepository;
@@ -70,34 +72,24 @@ public class ServiceTakerService {
     private final TblServiceTakerRepository tblServiceTakerRepository;
     private final TblCategoryRepository tblCategoryRepository;
     private final TblServiceRequestDetailsRepository tblServiceRequestDetailsRepository;
+    private final TblBudgetTypeRepository tblBudgetTypeRepository;
     // Add this field at the top with other dependencies
     private final ProgressService progressService;
 
-    public ServiceTakerService(TblServiceRequestRepository tblServiceRequestRepository,
-                               TblServiceStatusRepository tblServiceStatusRepository,
-                               TblBidRepository tblBidRepository,
-                               TblServiceTakerRepository tblServiceTakerRepository,
-                               TblCategoryRepository tblCategoryRepository,
-                               TblServiceRequestDetailsRepository tblServiceRequestDetailsRepository, ProgressService progressService) {
-        this.tblServiceRequestRepository = tblServiceRequestRepository;
-        this.tblServiceStatusRepository = tblServiceStatusRepository;
-        this.tblBidRepository = tblBidRepository;
-        this.tblServiceTakerRepository = tblServiceTakerRepository;
-        this.tblCategoryRepository = tblCategoryRepository;
-        this.tblServiceRequestDetailsRepository = tblServiceRequestDetailsRepository;
-        this.progressService = progressService;
-    }
-
-    public TblServiceRequest createServiceRequest(long serviceTakerId, String serviceRequestTitle,
-                                                  String description, long serviceCategoryId) {
+    public TblServiceRequest createServiceRequest(long serviceTakerId, String title, String description,
+                                                  long serviceCategory, long budgetType, float budget) {
         try {
             // Get service taker
             TblServiceTaker serviceTaker = tblServiceTakerRepository.findById(serviceTakerId)
                     .orElseThrow(() -> new RuntimeException("Service taker not found with ID: " + serviceTakerId));
 
+            // Get service taker
+            TblBudgetType tblBudgetType = tblBudgetTypeRepository.findById(budgetType)
+                    .orElseThrow(() -> new RuntimeException("Budget type not found with ID: " + budgetType));
+
             // Get category
-            TblCategory category = tblCategoryRepository.findById(serviceCategoryId)
-                    .orElseThrow(() -> new RuntimeException("Category not found with ID: " + serviceCategoryId));
+            TblCategory category = tblCategoryRepository.findById(serviceCategory)
+                    .orElseThrow(() -> new RuntimeException("Category not found with ID: " + serviceCategory));
 
             // Get default "OPEN" status (assuming ID 1 is OPEN status)
             TblServiceStatus openStatus = tblServiceStatusRepository.findById(1L)
@@ -115,11 +107,13 @@ public class ServiceTakerService {
 
             // Create service request
             TblServiceRequest serviceRequest = new TblServiceRequest();
-            serviceRequest.setTitle(serviceRequestTitle);
+            serviceRequest.setTitle(title);
             serviceRequest.setServiceCategory(category);
             serviceRequest.setServiceStatus(openStatus);
             serviceRequest.setServiceDetails(details);
             serviceRequest.setServiceRequestCreator(serviceTaker);
+            serviceRequest.setBudgetType(tblBudgetType);
+            serviceRequest.setBudget(budget);
 
             // Save and return
             return tblServiceRequestRepository.save(serviceRequest);

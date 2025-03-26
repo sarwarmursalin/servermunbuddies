@@ -63,11 +63,14 @@ public class ServiceTakerController {
 
     @PostMapping(value = "/createServiceRequest", produces = MediaType.APPLICATION_JSON_VALUE)
     public TblServiceRequest createServiceRequest(@RequestParam long serviceTakerId,
-                                                  @RequestParam String serviceRequestTitle,
+                                                  @RequestParam String title,
                                                   @RequestParam String description,
-                                                  @RequestParam long serviceCategoryId) {
-        return serviceTakerService.createServiceRequest(serviceTakerId, serviceRequestTitle, description,
-                serviceCategoryId);
+                                                  @RequestParam long serviceCategory,
+                                                  @RequestParam long budgetType,
+                                                  @RequestParam float budget
+    ) {
+        return serviceTakerService.createServiceRequest(serviceTakerId, title, description,
+                serviceCategory, budgetType, budget);
     }
 
     @PostMapping(value = "/acceptBid", produces = MediaType.APPLICATION_JSON_VALUE)
