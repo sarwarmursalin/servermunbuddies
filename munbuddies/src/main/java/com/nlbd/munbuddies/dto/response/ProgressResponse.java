@@ -16,6 +16,7 @@ import java.util.List;
 public class ProgressResponse extends Response {
     private List<ProgressState> progressStates;
     private String currentState;
+    private int currentStateOrder;
     private LocalDateTime lastUpdated;
 
     @Data

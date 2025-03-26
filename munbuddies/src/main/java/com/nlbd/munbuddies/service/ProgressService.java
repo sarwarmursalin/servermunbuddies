@@ -195,6 +195,7 @@ public class ProgressService {
                     .message("Progress status retrieved successfully")
                     .progressStates(progressStates)
                     .currentState(progress.getCurrentState().getStateName())
+                    .currentStateOrder(progress.getCurrentState().getStateOrder())
                     .lastUpdated(progress.getLastUpdated())
                     .build();
 
