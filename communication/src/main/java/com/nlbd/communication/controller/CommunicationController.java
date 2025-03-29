@@ -20,9 +20,10 @@ public class CommunicationController {
 
     @GetMapping(value = "/getConversation", produces = MediaType.APPLICATION_JSON_VALUE)
     public ConversationResponse getConversation(@RequestParam long userId,
-                                            @RequestParam(required = false) Integer offset,
-                                            @RequestParam(required = false) Integer count) {
-        return messageService.getConversation(userId, offset, count);
+                                                @RequestParam(required = false) Long serviceRequestId,
+                                                @RequestParam(required = false) Integer offset,
+                                                @RequestParam(required = false) Integer count) {
+        return messageService.getConversation(userId, serviceRequestId, offset, count);
     }
 
     @GetMapping(value = "/getConversationOfServiceRequest", produces = MediaType.APPLICATION_JSON_VALUE)

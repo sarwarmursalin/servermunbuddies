@@ -7,4 +7,9 @@ public class RestClient<T> {
         RestTemplate restTemplate = new RestTemplate();
         return restTemplate.getForEntity(url, clz).getBody();
     }
+
+    public T postForEntity(String url, Object requestBody, Class<T> clz){
+        RestTemplate restTemplate = new RestTemplate();
+        return restTemplate.postForEntity(url, requestBody, clz).getBody();
+    }
 }

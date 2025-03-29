@@ -22,9 +22,15 @@ public class MessageService {
     private final TblMessageRepository messageRepository;
     private final TblMessageTypeRepository messageTypeRepository;
 
-    public ConversationResponse getConversation(long userId, Integer offset, Integer count) {
+    public ConversationResponse getConversation(long userId, Long serviceRequestId, Integer offset, Integer count) {
         try {
-            List<TblMessage> messageList = messageRepository.getMessageWhereUserIsReceiver(userId);
+            List<TblMessage> messageList = null;
+            if(serviceRequestId == null) {
+                messageList = messageRepository.getMessageWhereUserIsReceiver(userId);
+            }
+            else{
+                messageList = messageRepository.getMessageWhereUserIsReceiverAndForServiceRequest(userId, serviceRequestId);
+            }
 
             List<ConversationResponse.Conversation> conversations = messageList.stream()
                     .map(conversation -> ConversationResponse.Conversation.builder()

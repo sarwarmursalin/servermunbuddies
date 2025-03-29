@@ -57,6 +57,12 @@ package com.nlbd.munbuddies.service;
 
 import com.nlbd.munbuddies.db.entity.*;
 import com.nlbd.munbuddies.db.repository.*;
+import com.nlbd.munbuddies.dto.UserResponse;
+import com.nlbd.munbuddies.dto.request.SendMessageRequest;
+import com.nlbd.munbuddies.dto.response.AcceptBidResponse;
+import com.nlbd.munbuddies.dto.response.Response;
+import com.nlbd.munbuddies.utils.RestClient;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -124,7 +130,8 @@ public class ServiceTakerService {
     }
 
     // Replace your existing acceptBid method or update it if you have implementation:
-    public TblServiceRequest acceptBid(long serviceRequestId, long bidId) {
+    @Transactional
+    public Response acceptBid(long serviceRequestId, long bidId) {
         try {
             // Get the service request
             TblServiceRequest serviceRequest = tblServiceRequestRepository.findById(serviceRequestId)
@@ -153,7 +160,25 @@ public class ServiceTakerService {
             // Initialize task progress
             progressService.initializeTaskProgress(updatedRequest);
 
-            return updatedRequest;
+            Response response = new RestClient<Response>().postForEntity("http://localhost:8090/communication/sendTextMessage"
+                    , SendMessageRequest.builder()
+                                    .message("Welcome to my work")
+                                    .serviceRequestId(serviceRequest.getId())
+                                    .serviceRequestTitle(serviceRequest.getTitle())
+                                    .senderId(serviceRequest.getServiceRequestCreator().getUserId())
+                                    .senderName(serviceRequest.getServiceRequestCreator().getFullName())
+                                    .receiverId(serviceRequest.getChoosenTasker().getUserId())
+                                    .receiverName(serviceRequest.getChoosenTasker().getFullName())
+                            .build()
+                    , Response.class);
+
+            if(response == null || response.getStatus() == Response.STATUS.ERROR){
+                return Response.error("Could not send welcome message. Reverting accept bid");
+            }
+
+            return AcceptBidResponse.builder()
+                    .serviceRequest(updatedRequest)
+                    .build();
         } catch (Exception e) {
             log.error("Error accepting bid: {}", e.getMessage(), e);
             throw new RuntimeException("Failed to accept bid: " + e.getMessage());

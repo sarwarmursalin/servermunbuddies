@@ -1,7 +1,7 @@
 package com.nlbd.munbuddies.controller;
 
 import com.nlbd.munbuddies.db.entity.TblTasker;
-import com.nlbd.munbuddies.service.PaymentService;
+import com.nlbd.munbuddies.service.paymentprocessor.PaymentService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;

@@ -1,4 +1,4 @@
-package com.nlbd.munbuddies.service;
+package com.nlbd.munbuddies.service.paymentprocessor;
 
 public class CreditCardPaymentProcessor extends PaymentProcessor {
     @Override

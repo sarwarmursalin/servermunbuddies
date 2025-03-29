@@ -45,6 +45,7 @@
 package com.nlbd.munbuddies.controller;
 
 import com.nlbd.munbuddies.db.entity.TblServiceRequest;
+import com.nlbd.munbuddies.dto.response.Response;
 import com.nlbd.munbuddies.service.ServiceTakerService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
@@ -74,8 +75,8 @@ public class ServiceTakerController {
     }
 
     @PostMapping(value = "/acceptBid", produces = MediaType.APPLICATION_JSON_VALUE)
-    public TblServiceRequest acceptBid(@RequestParam long serviceRequestId,
-                                       @RequestParam long bidId) {
+    public Response acceptBid(@RequestParam long serviceRequestId,
+                              @RequestParam long bidId) {
         return serviceTakerService.acceptBid(serviceRequestId, bidId);
     }
 

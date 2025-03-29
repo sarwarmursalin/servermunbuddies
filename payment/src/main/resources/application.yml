@@ -1,5 +1,5 @@
 server:
-  port: 8090
+  port: 9090
   servlet:
     context-path: /munbuddies/payment
   compression:

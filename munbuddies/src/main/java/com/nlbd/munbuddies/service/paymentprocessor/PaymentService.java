@@ -1,4 +1,4 @@
-package com.nlbd.munbuddies.service;
+package com.nlbd.munbuddies.service.paymentprocessor;
 
 import com.nlbd.munbuddies.db.entity.TblTasker;
 import com.nlbd.munbuddies.db.repository.TblServiceRequestRepository;

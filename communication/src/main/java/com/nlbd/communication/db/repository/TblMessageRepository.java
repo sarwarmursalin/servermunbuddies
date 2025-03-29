@@ -17,6 +17,14 @@ public interface TblMessageRepository extends JpaRepository<TblMessage, Long> {
     List<TblMessage> getMessageWhereUserIsReceiver(@Param("userId") long userId);
 
     @Query("SELECT ms FROM TblMessage ms " +
+            "WHERE receiverId = :userId " +
+            "and serviceRequestId = :serviceRequestId " +
+            "order by messageTime DESC"
+    )
+    List<TblMessage> getMessageWhereUserIsReceiverAndForServiceRequest(@Param("userId") long userId,
+                                                                       @Param("serviceRequestId") long serviceRequestId);
+
+    @Query("SELECT ms FROM TblMessage ms " +
             "WHERE serviceRequestId = :serviceRequestId " +
             "order by messageTime ASC"
     )

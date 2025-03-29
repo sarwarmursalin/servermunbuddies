@@ -25,7 +25,7 @@ public class DataInitializer implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) throws Exception {
         createMessageType();
-        createMessages();
+//        createMessages();
     }
 
     private void createMessageType() {
