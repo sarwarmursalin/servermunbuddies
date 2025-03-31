@@ -29,12 +29,12 @@ public class TblServiceRequestDetails {
     @Column(name="video_list", columnDefinition = "TEXT", length = 2000)
     private String videoList;
 
-    private float taskerRating;
+    private Float taskerRating;
 
     @Column(name="completion_comment_for_tasker", columnDefinition = "TEXT", length = 2000)
     private String completionCommentForTasker;
 
-    private int serviceTakerRating;
+    private Float serviceTakerRating;
 
     @Column(name="completion_comment_for_service_taker", columnDefinition = "TEXT", length = 2000)
     private String completionCommentForServiceTaker;

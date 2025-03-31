@@ -19,7 +19,8 @@ public class PaymentController {
     }
 
     @PostMapping(value = "/createPaymentSession", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<StripeResponse> createPaymentSession(@RequestBody PaymentSessionRequest request) {
+    public ResponseEntity<StripeResponse> createPaymentSession(
+            @RequestBody PaymentSessionRequest request) {
         StripeResponse response = paymentService.getPaymentSession(request);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }

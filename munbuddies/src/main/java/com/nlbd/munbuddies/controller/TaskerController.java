@@ -145,9 +145,14 @@ public class TaskerController {
     }
 
     @PostMapping(value = "/rateTasker", produces = MediaType.APPLICATION_JSON_VALUE)
-    public TblServiceRequest rateTasker(@RequestParam long serviceRequestId,
-                                        @RequestParam int rate,
-                                        @RequestParam String suggestion) {
+    public Response rateTasker(@RequestParam long serviceRequestId,
+                                        @RequestParam float rate,
+                                        @RequestParam(required = false) String suggestion) {
         return taskerService.rateTasker(serviceRequestId, rate, suggestion);
+    }
+
+    @GetMapping(value = "/getTaskerStat", produces = MediaType.APPLICATION_JSON_VALUE)
+    public Response getTaskerStat(@RequestParam long taskerId) {
+        return taskerService.getTaskerStat(taskerId);
     }
 }

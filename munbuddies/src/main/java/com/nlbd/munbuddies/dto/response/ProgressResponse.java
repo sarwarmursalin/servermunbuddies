@@ -1,5 +1,6 @@
 package com.nlbd.munbuddies.dto.response;
 
+import com.nlbd.munbuddies.db.entity.TblServiceRequest;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,6 +21,7 @@ public class ProgressResponse extends Response {
     private LocalDateTime lastUpdated;
     private boolean canReviewTasker; // New field
     private boolean hasReviewedTasker; // New field
+    private TblServiceRequest serviceRequest;
 
     @Data
     @Builder

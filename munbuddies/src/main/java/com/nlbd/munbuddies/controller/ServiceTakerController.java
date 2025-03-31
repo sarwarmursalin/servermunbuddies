@@ -81,9 +81,14 @@ public class ServiceTakerController {
     }
 
     @PostMapping(value = "/rateServiceTaker", produces = MediaType.APPLICATION_JSON_VALUE)
-    public TblServiceRequest rateServiceTaker(@RequestParam long serviceRequestId,
-                                              @RequestParam int rate,
-                                              @RequestParam String comment) {
+    public Response rateServiceTaker(@RequestParam long serviceRequestId,
+                                       @RequestParam float rate,
+                                       @RequestParam(required = false) String comment) {
         return serviceTakerService.rateServiceTaker(serviceRequestId, rate, comment);
+    }
+
+    @GetMapping(value = "/getServiceTakerStat", produces = MediaType.APPLICATION_JSON_VALUE)
+    public Response getServiceTakerStat(@RequestParam long serviceTakerId) {
+        return serviceTakerService.getServiceTakerStat(serviceTakerId);
     }
 }

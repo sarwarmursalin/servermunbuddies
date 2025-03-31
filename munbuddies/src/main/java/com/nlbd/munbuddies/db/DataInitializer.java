@@ -95,7 +95,7 @@ public class DataInitializer implements ApplicationRunner {
     }
 
     private void createServiceTaker(){
-        TblServiceTakerProfile tblServiceTakerProfile =
+        TblServiceTakerProfile tblServiceTaker1Profile =
                 serviceTakerProfileRepository.save(TblServiceTakerProfile.builder()
                         .avatar("https://api.dicebear.com/7.x/miniavs/svg?seed=2")
                         .address("200 Torbay Road, St.John's, NL, Canada")
@@ -105,34 +105,67 @@ public class DataInitializer implements ApplicationRunner {
                 TblServiceTaker.builder()
                         .fullName("Mirza Nafiz")
                         .userId(2L)
-                        .userProfile(tblServiceTakerProfile)
-                        .ratingPointAvg(4.5)
+                        .userProfile(tblServiceTaker1Profile)
+                        .ratingPointAvg(0.0)
+                        .build()
+        );
+
+        TblServiceTakerProfile tblServiceTaker2Profile =
+                serviceTakerProfileRepository.save(TblServiceTakerProfile.builder()
+                        .avatar("https://api.dicebear.com/7.x/miniavs/svg?seed=4")
+                        .address("220 Torbay Road, St.John's, NL, Canada")
+                        .build());
+
+        serviceTakerRepository.save(
+                TblServiceTaker.builder()
+                        .fullName("Sarwar Mursalin")
+                        .userId(4L)
+                        .userProfile(tblServiceTaker2Profile)
+                        .ratingPointAvg(0.0)
                         .build()
         );
     }
 
     private void createTasker(){
-        TblCategory plumbingCategory = categoryRepository.getReferenceById(1L);
         TblCategory cookingCategory = categoryRepository.getReferenceById(2L);
         TblBudgetType hourlyRate = budgetTypeRepository.getReferenceById(1L);
+        TblBudgetType fixedRate = budgetTypeRepository.getReferenceById(2L);
 
         TblTaskerProfile tasker1Profile = taskerProfileRepository.save(TblTaskerProfile.builder()
                         .avatar("https://api.dicebear.com/7.x/miniavs/svg?seed=1")
                         .budgetType(hourlyRate)
                         .payRate(16)
                         .address("415 Elizabeth Ave, St.John's, NL, Canada")
-                        .providedServiceCategory(plumbingCategory.getCategory()
-                                + "|" + cookingCategory.getCategory())
+                        .providedServiceCategory(cookingCategory.getCategory())
                 .build());
 
         taskerRepository.saveAll(List.of(
                 TblTasker.builder()
                         .fullName("G M Al Mamun")
                         .userId(1L)
-                        .ratingPointAvg(4.0)
-                        .serviceCategory(plumbingCategory)
+                        .ratingPointAvg(0.0)
+                        .serviceCategory(cookingCategory)
                         .userProfile(tasker1Profile)
                         .build()
+                )
+        );
+
+        TblTaskerProfile tasker2Profile = taskerProfileRepository.save(TblTaskerProfile.builder()
+                .avatar("https://api.dicebear.com/7.x/miniavs/svg?seed=3")
+                .budgetType(fixedRate)
+                .payRate(100)
+                .address("420 Elizabeth Ave, St.John's, NL, Canada")
+                .providedServiceCategory(cookingCategory.getCategory())
+                .build());
+
+        taskerRepository.saveAll(List.of(
+                        TblTasker.builder()
+                                .fullName("Tahmidul Hasan")
+                                .userId(3L)
+                                .ratingPointAvg(0.0)
+                                .serviceCategory(cookingCategory)
+                                .userProfile(tasker2Profile)
+                                .build()
                 )
         );
     }

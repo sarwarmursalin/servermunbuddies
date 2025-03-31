@@ -2,13 +2,11 @@ package com.nlbd.munbuddies.service;
 
 import com.nlbd.munbuddies.db.entity.*;
 import com.nlbd.munbuddies.db.repository.*;
-import com.nlbd.munbuddies.dto.response.JobMatchResponse;
-import com.nlbd.munbuddies.dto.response.Response;
+import com.nlbd.munbuddies.dto.response.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -152,12 +150,19 @@ public class TaskerService {
         return tblServiceRequestRepository.save(tblServiceRequest);
     }
 
-    public TblServiceRequest rateTasker(long serviceRequestId, int rate, String suggestion) {
-        TblServiceRequest tblServiceRequest = new TblServiceRequest();
+    public Response rateTasker(long serviceRequestId, float rate, String suggestion) {
+        TblServiceRequest tblServiceRequest = tblServiceRequestRepository.getReferenceById(serviceRequestId);
+        if(tblServiceRequest == null){
+            return RatingResponse.error("Could not find service request with id = " + serviceRequestId);
+        }
         tblServiceRequest.getServiceDetails().setTaskerRating(rate);
         tblServiceRequest.getServiceDetails().setCompletionCommentForServiceTaker(suggestion);
 
-        return tblServiceRequestRepository.save(tblServiceRequest);
+        tblServiceRequest = tblServiceRequestRepository.save(tblServiceRequest);
+
+        return RatingResponse.builder()
+                .serviceRequest(tblServiceRequest)
+                .build();
     }
 
     public Response getMyTasksAsTasker(long taskerId, Integer offset, Integer count) {
@@ -198,6 +203,28 @@ public class TaskerService {
         catch (Exception e){
             e.printStackTrace();
             return Response.error("Could not fetch service requests for tasker");
+        }
+    }
+
+    public Response getTaskerStat(long id) {
+        TblTasker tasker = tblTaskerRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Tasker not found with ID: " + id));
+
+        try {
+            List<TblServiceRequest> serviceRequestList = tblServiceRequestRepository.findServiceRequestWhereIAmChosenTasker(id);
+
+            long completedJobsCount = serviceRequestList.stream().filter(job -> job.getServiceStatus().getServiceStatus().equalsIgnoreCase("completed")).count();
+            long notCompletedJobsCount = serviceRequestList.stream().filter(job -> !job.getServiceStatus().getServiceStatus().equalsIgnoreCase("completed")).count();
+
+            return TaskerStatResponse.builder()
+                    .postedJobs(serviceRequestList.size())
+                    .completedJobs((int)completedJobsCount)
+                    .pendingJobs((int)notCompletedJobsCount)
+                    .profileRating(tasker.getRatingPointAvg())
+                    .build();
+        }
+        catch (Exception e){
+            return ServiceTakerStatResponse.error("Error occured getting service taker statistic");
         }
     }
 }

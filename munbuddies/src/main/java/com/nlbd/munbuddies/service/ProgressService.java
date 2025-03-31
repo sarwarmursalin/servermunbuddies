@@ -60,7 +60,7 @@ public class ProgressService {
                             .isFinalState(false)
                             .build(),
                     TblTaskProgressState.builder()
-                            .stateName("Submit for review")
+                            .stateName("Submitted for review")
                             .description("This task is submitted for review")
                             .stateOrder(4)
                             .updatableByTasker(true)
@@ -217,6 +217,7 @@ public class ProgressService {
                     .status(Response.STATUS.OK)
                     .statusCode(200)
                     .message("Progress status retrieved successfully")
+                    .serviceRequest(serviceRequest)
                     .progressStates(progressStates)
                     .currentState(progress.getCurrentState().getStateName())
                     .currentStateOrder(progress.getCurrentState().getStateOrder())
